@@ -818,8 +818,14 @@ and again by the server):
 - **Long content** (~300 characters of text or a full address card):
   needs about 3 cm. That is physics, not design: about 73 modules at 2 cm
   is 0.25 mm each.
-- **Real phones:** Tami and Andy are testing with iPhone Camera and Google
-  Lens.
+- **Real phones:**
+  - **iOS passed** (Tami, 2026-12-01). Her dense vCard (circular pattern,
+    logo, pink frame) failed at 2 cm on 2026-11-26. Reprinted unchanged at
+    3 cm and 4 cm, it opened the right contact both times. JB had said a
+    pass at those sizes means a minimum print size, not a defect, so the
+    design is unchanged. The Printing tip's "3 cm or larger" is the
+    answer.
+  - **Android is pending.** Tami only just got an Android phone.
 
 **Printing tip (JB, 2026-11-26):** JB's wording, plus "Sizes refer to the
 full printed design, including any frame, and are a guide rather than a
@@ -856,9 +862,9 @@ codes", with the creator's type names.
   through `qr-code-styling`, which nothing else uses now. Make it a direct
   dependency and drop `qr-code-styling` when dependency changes are
   approved.
-- **Phone testing:** scanning a printed download with real phones (iOS
-  Camera, Google Lens) is still the final test, especially Diamond and
-  Fluid with Dots.
+- **Phone testing:** iOS Camera passed (2026-12-01). Google Lens on
+  Android is still the final test before desktop QA closes, especially
+  Diamond and Fluid with Dots.
 
 ## Trial email — mailers/trial-v2, 2026-11-20 (JB, Monday 5740495302)
 
