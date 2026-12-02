@@ -825,11 +825,28 @@ and again by the server):
     pass at those sizes means a minimum print size, not a defect, so the
     design is unchanged. The Printing tip's "3 cm or larger" is the
     answer.
-  - **Android is pending.** Tami only just got an Android phone.
+  - **Android passed** (Tami, 2026-12-02, Galaxy Camera and Google Lens).
+    Hosted and managed codes opened from the preview, the downloads and
+    2/3/5 cm prints in both. The only failed print was Small dots at
+    2 cm, as on her iPhone. It scanned at 3 and 5 cm.
+  - **Google Lens and direct types:** Lens did not act on SMS or Plain
+    Text ("tap shutter button to search"). For Email it opened
+    protonmail.com in the browser. The Galaxy camera handled all three.
+    The payloads were checked against the encoder on 2026-12-02:
+    - Email is `mailto:addr?subject=…&body=…` (RFC 6068);
+    - SMS is `SMSTO:+number:message`, the format iOS Camera and Samsung
+      read;
+    - Plain Text is the text alone.
+    JB: no Lens-specific changes while the payloads are correct. The
+    Email case is most likely Lens linking the domain inside the address.
+    That is unconfirmed: the screencast was not checked.
 
 **Printing tip (JB, 2026-11-26):** JB's wording, plus "Sizes refer to the
 full printed design, including any frame, and are a guide rather than a
 guarantee."
+- **2026-12-02 (JB):** it now names the small dots pattern. It says to
+  test "before printing in quantity", not "before distribution". Small
+  dots stays available.
 - **Where it shows:** under the ready banner after checkout, and otherwise
   under the codes list.
 - **Where it does not:** Step 3 stays unchanged, as JB asked.
@@ -862,9 +879,8 @@ codes", with the creator's type names.
   through `qr-code-styling`, which nothing else uses now. Make it a direct
   dependency and drop `qr-code-styling` when dependency changes are
   approved.
-- **Phone testing:** iOS Camera passed (2026-12-01). Google Lens on
-  Android is still the final test before desktop QA closes, especially
-  Diamond and Fluid with Dots.
+- **Phone testing:** done. iOS passed on 2026-12-01 and Android on
+  2026-12-02. JB closes desktop QA once the Email payload is confirmed.
 
 ## Trial email — mailers/trial-v2, 2026-11-20 (JB, Monday 5740495302)
 
