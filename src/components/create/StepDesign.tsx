@@ -41,8 +41,9 @@ import {
 
 /**
  * Step 3, "Customize & Download" — create_customize_desktop.html (JB,
- * 2026-11-24, Monday 5748799333). Desktop only; the mobile design is coming
- * separately.
+ * 2026-11-24, Monday 5748799333). Desktop; phones get MobileStepDesign
+ * (create_customize_mobile_stacked.html), which shares this file's draft,
+ * upload and colour-field logic and the same renderer.
  *
  * Everything the customer picks lives in the wizard (`DesignDraft`), so Back /
  * Edit Content and returning here keep it; Reset to Default resets the design
@@ -72,7 +73,7 @@ export const effectiveDesign = (d: DesignDraft): QrDesign => ({
 });
 
 /** A sample for the colour swatches: a real code at 32px is unreadable mush. */
-const SWATCH_SAMPLE = "https://www.barcodesqr.com/";
+export const SWATCH_SAMPLE = "https://www.barcodesqr.com/";
 
 /* ---- Small parts -------------------------------------------------------------- */
 
@@ -203,6 +204,38 @@ function FrameCarousel({ value, draft, set }: { value: string; draft: DesignDraf
 
 /* ---- Advanced colours ------------------------------------------------------------ */
 
+/**
+ * A hex colour's text box. It keeps what is being typed; only a valid hex
+ * reaches the design, and leaving an invalid one restores the current colour
+ * (their `cuHex` input / blur handlers). Shared with the mobile step.
+ */
+export function useHexText(value: string, onChange: (hex: string) => void) {
+  const [text, setText] = useState(value.toUpperCase());
+  const [bad, setBad] = useState(false);
+  const [seen, setSeen] = useState(value);
+  if (seen !== value) {
+    setSeen(value);
+    setText(value.toUpperCase());
+    setBad(false);
+  }
+  return {
+    text,
+    bad,
+    change: (v: string) => {
+      setText(v);
+      const hex = normalizeHex(v);
+      setBad(!hex);
+      if (hex) onChange(hex);
+    },
+    blur: () => {
+      if (!normalizeHex(text)) {
+        setText(value.toUpperCase());
+        setBad(false);
+      }
+    },
+  };
+}
+
 function ColorField({
   label,
   aria,
@@ -216,17 +249,7 @@ function ColorField({
   onChange: (hex: string) => void;
   invalid: boolean;
 }) {
-  // The text box keeps what is being typed; only a valid hex reaches the
-  // design, and leaving an invalid one restores the current colour (their
-  // `cuHex` input / blur handlers).
-  const [text, setText] = useState(value.toUpperCase());
-  const [bad, setBad] = useState(false);
-  const [seen, setSeen] = useState(value);
-  if (seen !== value) {
-    setSeen(value);
-    setText(value.toUpperCase());
-    setBad(false);
-  }
+  const { text, bad, change, blur } = useHexText(value, onChange);
   const id = `cu-${aria.replace(/\s+/g, "-").toLowerCase()}`;
   return (
     <div>
@@ -248,18 +271,8 @@ function ColorField({
           maxLength={7}
           spellCheck={false}
           aria-invalid={bad || invalid || undefined}
-          onChange={(e) => {
-            setText(e.target.value);
-            const hex = normalizeHex(e.target.value);
-            setBad(!hex);
-            if (hex) onChange(hex);
-          }}
-          onBlur={() => {
-            if (!normalizeHex(text)) {
-              setText(value.toUpperCase());
-              setBad(false);
-            }
-          }}
+          onChange={(e) => change(e.target.value)}
+          onBlur={blur}
           className={`ml-2 box-border h-10 min-w-0 flex-[1_1_0] rounded-[10px] border bg-white px-[10px] text-[14px] text-ink uppercase outline-none focus:border-primary ${bad || invalid ? "border-cz-remove" : "border-cz-input-line"}`}
         />
       </div>
@@ -311,6 +324,48 @@ function Tip({ label, children }: { label: string; children: ReactNode }) {
   );
 }
 
+/* ---- Logo upload ----------------------------------------------------------------- */
+
+/**
+ * The Logo control's upload, shared by both layouts. The file goes to the
+ * bucket as soon as it is picked; until it lands the picked file itself is
+ * shown, and Continue waits (`uploading`).
+ */
+export function useLogoUpload(type: string, draft: DesignDraft, setDraft: (u: (d: DesignDraft) => DesignDraft) => void) {
+  const [uploading, setUploading] = useState(false);
+  const [logoError, setLogoError] = useState<string | null>(null);
+  const [localLogo, setLocalLogo] = useState<string | null>(null);
+  const fileRef = useRef<HTMLInputElement>(null);
+
+  const pickLogo = async (file: File | undefined) => {
+    if (!file) return;
+    setLogoError(null);
+    setUploading(true);
+    const local = URL.createObjectURL(file);
+    setLocalLogo(local);
+    try {
+      const url = await uploadQrLogo(type, file);
+      setDraft((x) => ({ ...x, logoOn: true, logoUrl: url, logoName: file.name }));
+    } catch (e) {
+      setLocalLogo(null);
+      setLogoError(e instanceof UploadError ? e.message : "That logo could not be uploaded.");
+    } finally {
+      setUploading(false);
+      if (fileRef.current) fileRef.current.value = "";
+    }
+  };
+  /** The upload's own state, without touching the design (Reset clears both). */
+  const clearLogo = () => {
+    setLocalLogo(null);
+    setLogoError(null);
+  };
+  const removeLogo = () => {
+    clearLogo();
+    setDraft((x) => ({ ...x, logoUrl: null, logoName: "" }));
+  };
+  return { uploading, logoError, fileRef, pickLogo, removeLogo, clearLogo, thumb: localLogo ?? draft.logoUrl };
+}
+
 /* ---- The step ------------------------------------------------------------------- */
 
 export function StepDesign({
@@ -351,43 +406,15 @@ export function StepDesign({
   const setColor = (k: "fg" | "bg" | "fr", hex: string) => setDesign({ [k]: hex, theme: null });
 
   const [advOpen, setAdvOpen] = useState(false);
-  const [uploading, setUploading] = useState(false);
-  const [logoError, setLogoError] = useState<string | null>(null);
-  const [localLogo, setLocalLogo] = useState<string | null>(null);
-  const fileRef = useRef<HTMLInputElement>(null);
-
-  const pickLogo = async (file: File | undefined) => {
-    if (!file) return;
-    setLogoError(null);
-    setUploading(true);
-    const local = URL.createObjectURL(file);
-    setLocalLogo(local);
-    try {
-      const url = await uploadQrLogo(type, file);
-      setDraft((x) => ({ ...x, logoOn: true, logoUrl: url, logoName: file.name }));
-    } catch (e) {
-      setLocalLogo(null);
-      setLogoError(e instanceof UploadError ? e.message : "That logo could not be uploaded.");
-    } finally {
-      setUploading(false);
-      if (fileRef.current) fileRef.current.value = "";
-    }
-  };
-  const removeLogo = () => {
-    setLocalLogo(null);
-    setLogoError(null);
-    setDraft((x) => ({ ...x, logoUrl: null, logoName: "" }));
-  };
+  const { uploading, logoError, fileRef, pickLogo, removeLogo, clearLogo, thumb } = useLogoUpload(type, draft, setDraft);
   // Reset to Default: the design only — never the content from step 2.
   const reset = () => {
     setAdvOpen(false);
-    setLocalLogo(null);
-    setLogoError(null);
+    clearLogo();
     setDraft(() => DEFAULT_DRAFT);
   };
 
   const blocked = !!issue || uploading || busy;
-  const thumb = localLogo ?? draft.logoUrl;
 
   return (
     <div className="flex min-h-dvh flex-col bg-cd-page">
@@ -751,14 +778,14 @@ export function StepDesign({
 }
 
 /** Their tiles' aria-labels, verbatim. */
-const PATTERN_LABEL: Record<QrDesign["pattern"], string> = {
+export const PATTERN_LABEL: Record<QrDesign["pattern"], string> = {
   square: "Square modules",
   dots: "Dot modules",
   rounded: "Rounded modules",
   fluid: "Fluid modules",
   small: "Small dot modules",
 };
-const CORNER_LABEL: Record<QrDesign["corners"], string> = {
+export const CORNER_LABEL: Record<QrDesign["corners"], string> = {
   square: "Square corners",
   dot: "Rounded corners with dot",
   circle: "Circle corners",

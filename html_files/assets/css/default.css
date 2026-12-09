@@ -909,7 +909,7 @@ svg path,svg shape,svg lineargradient { shape-rendering: geometricPrecision; }
 #mainCreate .prv img { display: block; max-width: 100%; max-height: 100%; }
 @media (max-width: 992px){
 #mainCreate .frm { flex: 0 0 auto; width: 100%; }
-#mainCreate .prv { margin: 2em auto 0 auto; width: 100%;}
+#mainCreate .prv { /*margin: 2em auto 0 auto;*/ margin:  0 auto; width: 100%;}
 }
 
 @media (max-width: 576px){
@@ -4049,3 +4049,514 @@ body.crKb #mainCreate.createMob2 .ftr { position: static; }
 #mainCreate.createCust .frmTxt label { flex: 1 0 100%; margin: 0 0 6px 0; }
 #mainCreate.createCust .frmTxt input { flex: 1 1 0; width: auto; }
 }
+
+/* ------------------------------------------------------------------------------------------------------------------------ */
+/* mainCreate Customize Mobile (createCustMob) - create_customize_mobile.html (Mockup IV)
+/* override layer on top of the createCust desktop block: one column, 3 x 3 frame grid, 4-col color grid, collapsed option rows,
+/* sticky pill CTA, help-only header (hdrCust), no footer below the CTA.
+/* .ttl / .dsg / .opt / .pvw are 10px em roots (fonts, radii, spacing in em) and shrink as 2.083vw from 480px down, layout fixed
+/* ------------------------------------------------------------------------------------------------------------------------ */
+body.cmBig { overflow: hidden; }
+/* the text inputs use the Inter2Third face from assets/fonts/inter2third.css (imported by reset.css) */
+
+
+/* header help*/
+#mainHdr .hlp { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #0e1311; border-radius: 665px; margin-right: -8px; }
+#mainHdr .hlp svg { display: block; width: 26px; height: 26px; }
+/* header help tooltip: the corner icon opens the same scan-quality card as the preview pill (same 12.5px card, 2.604vw from 480px down), arrow under the icon centre */
+#mainHdr.hdrCust .tipWrp { position: relative; display: inline-flex; margin-right: -8px; }
+#mainHdr.hdrCust .tipWrp .hlp { margin-right: 0; }
+#mainHdr.hdrCust .tipWrp .tipBox { display: none; position: absolute; right: calc(22px - 1.3em); top: calc(100% + 0.25em); z-index: 11; width: min(20em, calc(100vw - 4.4em)); box-sizing: border-box; font-size: 12.5px; font-weight: 400; color: #F1F5F9; background: #202938; border-radius: 0.9em; padding: 1em 1.1em 1em 1.1em; line-height: 1.5em; text-align: left; white-space: normal; box-shadow: 0.2em 0.6em 1em -0.2em rgba(0,0,0,0.35); }
+#mainHdr.hdrCust .tipWrp .tipBox:before { content: ""; position: absolute; right: 0.85em; bottom: 100%; border: 0.45em solid rgba(0,0,0,0); border-bottom-color: #202938; }
+#mainHdr.hdrCust .tipWrp.on .tipBox { display: block; }
+#mainHdr.hdrCust .tipWrp .tipBox .hdg { display: block; font-size: 1.05em; font-weight: 600; margin-bottom: 0.3em; color: #fff; }
+#mainHdr.hdrCust .tipWrp .tipBox .cls { position: absolute; right: 0.5em; top: 0.5em; width: 2em; height: 2em; display: flex; align-items: center; justify-content: center; color: #F1F5F9; border-radius: 665px; }
+#mainHdr.hdrCust .tipWrp .tipBox .cls svg { width: 1.1em; height: 1.1em; }
+#mainHdr.hdrCust .tipWrp .tipBox .tipTxt.warn, #mainHdr.hdrCust .tipWrp.warn .tipBox .tipTxt.ok { display: none; }
+#mainHdr.hdrCust .tipWrp.warn .tipBox .tipTxt.warn { display: inline; }
+
+/* the fixed header is cleared with a margin that follows the header's own height breakpoints (83px logo band, 71px from 1299px down), padding is the section's own 2rem */
+#mainCreate.createCustMob { background: #ffffff; margin-top: 83px; padding: 2rem 0 0 0  }
+#mainCreate.createCustMob .FrmCtr { padding: 0 2rem; }
+#mainCreate.createCustMob .cols { display: block; }
+#mainCreate.createCustMob .ctl { width: 100%; }
+#mainCreate.createCustMob .ttl, #mainCreate.createCustMob .dsg, #mainCreate.createCustMob .opt, #mainCreate.createCustMob .pvw { font-size: 10px; }
+
+/* three step strip, the create_mobile_alt step strip (done steps light blue with a check and link back, current step solid) */
+#mainCreate.createCustMob .top { justify-content: flex-start; border: 0; padding: 0; }
+#mainCreate.createCustMob .stp { font-size: 8px; flex-direction: row; justify-content: flex-start; align-items: center; gap: 0.61em; text-align: left; width: auto; max-width: none; flex: 0 0 auto!important; text-decoration: none; }
+#mainCreate.createCustMob .stp:not(:last-child) { flex: 1 1 auto!important; }
+#mainCreate.createCustMob .stp:not(:last-child):after { content: ""; display: block; flex: 1; min-width: 1.2em; height: 0.25em; background: #e2e6ec; margin: 0 0.4em 0 1em; }
+#mainCreate.createCustMob .stp .num { display: flex; align-items: center; justify-content: center; box-sizing: border-box; flex-shrink: 0; font-size: 1.8em; font-weight: 700; width: 2.55em; height: 2.55em; color: #4b5563; background: #eef1f5; }
+#mainCreate.createCustMob .stp .num svg { display: block; width: 1.1em; height: 1.1em; }
+#mainCreate.createCustMob .stp .ln1 { font-size: 1.8em; font-weight: 500; color: #6b7280; line-height: 1.2em; max-width: none; white-space: nowrap; margin: 0; }
+#mainCreate.createCustMob .stp.cpl .num { color: #2563eb; background: #dbeafe; }
+#mainCreate.createCustMob .stp.on .num { color: #ffffff; background: #2563eb; }
+#mainCreate.createCustMob .stp.on .ln1 { color: #2563eb; font-weight: 700; }
+
+/* title, centered */
+#mainCreate.createCustMob .ttl { display: block; text-align: center; margin-top: 1.8em; }
+#mainCreate.createCustMob .ttl .ln1 { font-size: 2.6em; }
+#mainCreate.createCustMob .ttl .ln2 { font-size: 1.4em; max-width: 26em; margin: 0.35em auto 0 auto; }
+
+/* design categories: three equal cards, icon beside the title, description under both */
+#mainCreate.createCustMob .dsg { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.8em; margin-top: 1.4em; }
+#mainCreate.createCustMob .dsg .itm { border-radius: 1.4em; }
+#mainCreate.createCustMob .dsg .itm label { flex-wrap: wrap; align-items: flex-start; gap: 0 0.6em; padding: 1em 0.8em 1.1em 0.8em; }
+#mainCreate.createCustMob .dsg .itm .ico { width: 3em; height: 3em; }
+#mainCreate.createCustMob .dsg .itm .ico svg { width: 2.8em; height: 2.8em; }
+#mainCreate.createCustMob .dsg .itm .txt { flex: 1 1 0; padding: 0 1.6em 0 0; }
+#mainCreate.createCustMob .dsg .itm .ln1 { font-size: 1.3em; line-height: 1.2em; gap: 0.3em 0.38em; min-height: 1.85em; align-content: center; }
+#mainCreate.createCustMob .dsg .itm .ln2 { flex: 1 0 100%; font-size: 1.1em; line-height: 1.35em; margin-top: 0.55em; }
+#mainCreate.createCustMob .dsg .itm .tag { font-size: 0.77em; padding: 0.2em 0.6em 0.2em 0.6em; }
+#mainCreate.createCustMob .dsg .itm .bdg { right: 0.6em; top: 0.6em; width: 1.6em; height: 1.6em; background-size: 1em 1em; }
+
+/* design options card */
+#mainCreate.createCustMob .opt { margin-top: 1.4em; padding: 1.4em 1.4em 1em 1.4em; border-radius: 1.6em; }
+#mainCreate.createCustMob .opt .hd { flex-wrap: wrap; gap: 0.6em 1em; }
+#mainCreate.createCustMob .opt .hd .ln1 { font-size: 2em; }
+#mainCreate.createCustMob .opt .rst { min-height: 2.83em; box-sizing: border-box; font-size: 1.2em; gap: 0.5em; border-radius: 665px; padding: 0.5em 1em; margin: 0; }
+#mainCreate.createCustMob .opt .rst svg { width: 1.17em; height: 1.17em; }
+#mainCreate.createCustMob .grp { margin-top: 1.2em; padding-top: 1.2em; }
+#mainCreate.createCustMob .opt .hd + .grp { padding-top: 1em; }
+#mainCreate.createCustMob .grp .lbl { font-size: 1.5em; }
+#mainCreate.createCustMob .grp .sub { font-size: 1.2em; margin-top: 0.2em; }
+#mainCreate.createCustMob .til .itm { border-radius: 1em; }
+#mainCreate.createCustMob .til .cap { font-size: 1.15em; max-width: 100%; overflow: hidden; text-overflow: ellipsis; margin-top: 0.4em; }
+#mainCreate.createCustMob .til .itm .bdg { width: 2em; height: 2em; background-size: 1.2em 1.2em; right: -0.7em; top: -0.7em; }
+
+/* frames: all nine options in a static 3 x 3 grid, equal tiles, bigger thumbnails (car / trk wrappers kept for the shared script, no scrolling) */
+#mainCreate.createCustMob .car { display: block; margin: 0.8em 0 0 0; }
+#mainCreate.createCustMob .car .arw { display: none; }
+#mainCreate.createCustMob .car .trk { flex: none; overflow: visible; margin: 0; padding: 0.7em 0 0 0; }
+#mainCreate.createCustMob .car.start:not(.end) .trk, #mainCreate.createCustMob .car.end:not(.start) .trk, #mainCreate.createCustMob .car:not(.start):not(.end) .trk { -webkit-mask: none; mask: none; }
+#mainCreate.createCustMob .frmLst { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.8em; width: auto; margin: 0; }
+#mainCreate.createCustMob .frmLst .itm { flex: none; width: auto; height: auto; aspect-ratio: 4 / 2.7; margin: 0!important; }
+#mainCreate.createCustMob .frmLst .itm label { padding: 0.6em 0.4em; }
+#mainCreate.createCustMob .frmLst .qrFrm { font-size: 0.3em; width: 38%; }
+#mainCreate.createCustMob .frmLst .qrFrm .qrLbl { font-size: 2.3em; }
+#mainCreate.createCustMob .frmTxt { gap: 1em; margin-top: 1.2em; }
+#mainCreate.createCustMob .frmTxt label { font-size: 1.3em; margin: 0; }
+#mainCreate.createCustMob .frmTxt input, #mainCreate.createCustMob .adv .fld input[type=text] { font-family: "Inter2Third", "Inter", "Helvetica Neue", Arial, sans-serif; font-size: max(16px, 2.4em); height: 1.75em; line-height: 1.75em; padding: 0 0.5em; margin: 0; }
+#mainCreate.createCustMob .frmTxt input { flex: 1 1 0; width: auto; }
+#mainCreate.createCustMob .frmTxt .cnt { font-size: 1.2em; margin: 0; }
+
+/* colors: label + advanced colors pill, then all seven themes in a 4-column grid (second row left-aligned) */
+#mainCreate.createCustMob .colors .hd { align-items: center; gap: 1em; }
+#mainCreate.createCustMob .colors .hd .txt { padding-right: 0; }
+#mainCreate.createCustMob .advBtn { min-height: 2.72em; box-sizing: border-box; font-size: 1.25em; gap: 0.48em; border-radius: 665px; padding: 0.48em 0.88em; margin: 0; }
+#mainCreate.createCustMob .advBtn svg { width: 1.2em; height: 1.2em; }
+#mainCreate.createCustMob .advBtn svg.chv { width: 1.04em; height: 1.04em; }
+#mainCreate.createCustMob .colors .clrLst { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.8em; margin-top: 1.2em; }
+#mainCreate.createCustMob .clrLst .itm { flex: none; min-width: 0; width: auto; height: auto; aspect-ratio: 4 / 2.7; margin: 0; }
+#mainCreate.createCustMob .clrLst .itm label { padding: 0.4em 0.2em; }
+#mainCreate.createCustMob .clrLst .qrSvg { width: 34%; height: auto; }
+#mainCreate.createCustMob .adv { margin-top: 1.2em; padding: 1.2em; border-radius: 1.2em; }
+#mainCreate.createCustMob .adv .flds { display: block; }
+#mainCreate.createCustMob .adv .fld { display: flex; align-items: center; gap: 0.8em; }
+#mainCreate.createCustMob .adv .fld + .fld { margin-top: 1em; }
+#mainCreate.createCustMob .adv .fld label { flex: 0 0 30%; font-size: 1.3em; }
+#mainCreate.createCustMob .adv .fld .in { flex: 1 1 0; min-width: 0; gap: 8px; margin: 0; }
+#mainCreate.createCustMob .adv .fld input[type=color] { width: 42px; height: 42px; }
+#mainCreate.createCustMob .adv .nte { font-size: 1.2em; margin-top: 1em; }
+
+/* collapsed option rows (pattern, corners): plain icon, label, chevron; one row height */
+#mainCreate.createCustMob .exp .bar { display: flex; align-items: center; gap: 1em; min-height: 3.6em; text-decoration: none; color: #0e1311; padding: 0; margin: -1em 0; }
+#mainCreate.createCustMob .exp .ico { width: 3em; height: 3em; display: flex; align-items: center; justify-content: center; color: #0e1311; flex: 0 0 auto; }
+#mainCreate.createCustMob .exp .ico svg { display: block; width: 2.2em; height: 2.2em; }
+#mainCreate.createCustMob .exp .bar .txt { flex: 1 1 0; min-width: 0; }
+#mainCreate.createCustMob .exp .bar .lbl { display: block; }
+#mainCreate.createCustMob .exp .chv { width: 3.2em; height: 3.2em; display: flex; align-items: center; justify-content: center; color: #0e1311; flex: 0 0 auto; margin-right: -0.8em; }
+#mainCreate.createCustMob .exp .chv svg { display: block; width: 2em; height: 2em; transition: transform 150ms ease-out; }
+#mainCreate.createCustMob .exp.open .chv svg { transform: rotate(180deg); }
+#mainCreate.createCustMob .exp .bd { display: none; padding-top: 1.2em; }
+#mainCreate.createCustMob .exp.open .bd { display: block; }
+#mainCreate.createCustMob .patLst, #mainCreate.createCustMob .crnLst { gap: 3%; }
+#mainCreate.createCustMob .patLst .itm, #mainCreate.createCustMob .crnLst .itm { aspect-ratio: 1 / 1; }
+#mainCreate.createCustMob .patLst .itm + .itm, #mainCreate.createCustMob .crnLst .itm + .itm { margin-left: 0; }
+#mainCreate.createCustMob .patLst svg, #mainCreate.createCustMob .crnLst svg { width: 46%; }
+/* logo: toggle at the row start, label + description, no chevron; the upload box opens under it */
+#mainCreate.createCustMob .logo .row { align-items: center; gap: 1.2em; }
+#mainCreate.createCustMob .tgl { width: 4.4em; height: 2.6em; padding: 0.3em; margin: 0 0 0 0.2em; }
+#mainCreate.createCustMob .tgl i { width: 2em; height: 2em; }
+#mainCreate.createCustMob .tgl:has(input:checked) i { margin-left: 1.8em; }
+#mainCreate.createCustMob .logo .row .txt { flex: 1 1 0; min-width: 0; }
+#mainCreate.createCustMob .lgoBox { margin-top: 1.2em; }
+#mainCreate.createCustMob .upl { border-radius: 1.2em; padding: 1.6em 1.2em; }
+#mainCreate.createCustMob .upl svg { width: 2.6em; height: 2.6em; }
+#mainCreate.createCustMob .upl .ln1 { font-size: 1.35em; margin-top: 0.6em; }
+#mainCreate.createCustMob .upl .ln2 { font-size: 1.2em; margin-top: 0.33em; }
+#mainCreate.createCustMob .uplPrv { gap: 1.4em; }
+#mainCreate.createCustMob .uplPrv img { width: 5.2em; height: 5.2em!important; border-radius: 1em; padding: 0.4em; }
+#mainCreate.createCustMob .uplPrv .txt { padding-left: 0; }
+#mainCreate.createCustMob .uplPrv .nme { font-size: 1.4em; }
+#mainCreate.createCustMob .uplPrv .act { gap: 1.6em; margin-top: 0.3em; }
+#mainCreate.createCustMob .uplPrv .act a, #mainCreate.createCustMob .uplPrv .act label { font-size: 1.3em; gap: 0.38em; }
+#mainCreate.createCustMob .uplPrv .act .rmv { margin-left: 0; }
+#mainCreate.createCustMob .uplPrv .act svg { width: 1.08em; height: 1.08em; }
+#mainCreate.createCustMob .lgoBox .nte { font-size: 1.2em; margin-top: 1em; }
+#mainCreate.createCustMob .lgoBox .nte svg { width: 1.25em; height: 1.25em; margin: 0.17em 0.58em 0 0; }
+
+/* finished preview: heading + scan pill, then a narrow code column | benefits with strong green checks */
+#mainCreate.createCustMob .pvw { display: block; width: 100%; margin: 1.4em 0 0 0; }
+#mainCreate.createCustMob .pvIn { position: static; padding: 1.2em 1.2em 1.2em 1.2em; border-radius: 1.6em; }
+#mainCreate.createCustMob .pvw .hd { flex-wrap: wrap; gap: 0.8em 1em; }
+#mainCreate.createCustMob .pvw .hd .ln1 { font-size: 1.8em; }
+#mainCreate.createCustMob .scn { display: inline-flex; align-items: center; gap: 0.5em; max-width: 100%; box-sizing: border-box; background: #ecfdf5; border: 1px solid #bbf7d0; border-radius: 665px; padding: 0.4em 0.6em 0.4em 0.9em; }
+#mainCreate.createCustMob .scn .ico { display: flex; align-items: center; justify-content: center; color: #16a34a; flex: 0 0 auto; }
+#mainCreate.createCustMob .scn .ico svg { display: block; width: 1.5em; height: 1.5em; }
+#mainCreate.createCustMob .scn .ico svg.w { display: none; }
+#mainCreate.createCustMob .scn .msg { min-width: 0; font-size: 1.2em; font-weight: 600; color: #15803d; line-height: 1.3em; }
+#mainCreate.createCustMob .scn .tipWrp { position: static; }
+#mainCreate.createCustMob .scn .tipWrp .tipIco { width: 2.8em; height: 2.8em; color: #15803d; margin: -0.6em -0.5em -0.6em -0.2em; }
+#mainCreate.createCustMob .scn .tipWrp .tipIco svg { width: 1.6em; height: 1.6em; }
+#mainCreate.createCustMob .scn.warn { background: #fffbeb; border-color: #fde68a; }
+#mainCreate.createCustMob .scn.warn .ico { color: #d97706; }
+#mainCreate.createCustMob .scn.warn .ico svg.k { display: none; }
+#mainCreate.createCustMob .scn.warn .ico svg.w { display: block; }
+#mainCreate.createCustMob .scn.warn .msg { color: #92400e; }
+#mainCreate.createCustMob .scn.warn .tipWrp .tipIco { color: #d97706; }
+/* scan-quality tooltip: navy card anchored to the pill's right edge so it never leaves the viewport, closed by default, close icon */
+#mainCreate.createCustMob .pvw .hd { position: relative; }
+#mainCreate.createCustMob .tipWrp .tipBox { right: 0; top: calc(100% + 0.9em); width: min(20em, calc(100vw - 4.4em)); font-size: 1.25em; color: #F1F5F9; background: #202938; border-radius: 0.9em; padding: 1em 1.1em 1em 1.1em; box-shadow: 0.2em 0.6em 1em -0.2em rgba(0,0,0,0.35); }
+#mainCreate.createCustMob .tipWrp .tipBox:before { right: 0.85em; border-bottom-color: #202938; }
+#mainCreate.createCustMob .tipWrp .tipBox .hdg { display: block; font-size: 1.05em; font-weight: 600; margin-bottom: 0.3em; color: #fff; }
+#mainCreate.createCustMob .tipWrp .tipBox .cls { position: absolute; right: 0.5em; top: 0.5em; width: 2em; height: 2em; display: flex; align-items: center; justify-content: center; color: #F1F5F9; border-radius: 665px; }
+#mainCreate.createCustMob .tipWrp .tipBox .cls svg { width: 1.1em; height: 1.1em; }
+#mainCreate.createCustMob .tipWrp .tipBox .tipTxt.warn { display: none; }
+#mainCreate.createCustMob .scn.warn .tipBox .tipTxt.ok { display: none; }
+#mainCreate.createCustMob .scn.warn .tipBox .tipTxt.warn { display: inline; }
+#mainCreate.createCustMob .pvr { display: flex; align-items: center; gap: 1.6em; margin-top: 1em; }
+#mainCreate.createCustMob .pvr .cod { flex: 0 0 38%; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 0.8em; }
+#mainCreate.createCustMob .pvw .stg { width: 64%; box-sizing: border-box; background: none; border: 0; border-radius: 0; padding: 0; margin-top: 0; }
+#mainCreate.createCustMob .pvw .stg .qrFrm { font-size: 0.52em; width: 100%; max-width: none; }
+#mainCreate.createCustMob .enl { display: flex; align-items: center; justify-content: center; gap: 0.48em; width: 82%; box-sizing: border-box; min-height: 2.88em; font-size: 1.25em; font-weight: 700; color: #0e1311; text-decoration: none; background: #eef2f7; border-radius: 0.8em; padding: 0.48em 0.7em;white-space: nowrap; letter-spacing: -0.01em;}
+#mainCreate.createCustMob .enl svg { width: 1.2em; height: 1.2em; flex: 0 0 auto; }
+#mainCreate.createCustMob .pvr .ben { flex: 1 1 0; min-width: 0; align-self: stretch; display: flex; align-items: center; border-left: 1px solid #e5e7eb; padding-left: 1.6em; }
+#mainCreate.createCustMob .pvw .bnf { display: flex; flex-direction: column; gap: 1.2em; margin-top: 0; padding: 0; }
+#mainCreate.createCustMob .pvw .bnf li { gap: 0.6em; font-size: 1.3em; color: #0e1311; line-height: 1.35em; max-width: 16em; }
+#mainCreate.createCustMob .pvw .bnf li + li { margin-top: 0; }
+#mainCreate.createCustMob .pvw .bnf li svg { display: block; width: 1.3em; height: 1.3em; flex: 0 0 auto; color: #16a34a; margin-top: 0.1em; }
+/* activation line: readable gray, info icon; .dyn by default, #mainCreate.qrStatic shows .sta instead (final copy swapped in at integration) */
+#mainCreate.createCustMob .pvw .plc { display: flex; align-items: flex-start; gap: 0.5em; font-size: 1.13em; color: #374151; text-align: left; line-height: 1.4em; margin-top: 1em; letter-spacing: -0.02em; }
+#mainCreate.createCustMob .pvw .plc svg { display: block; width: 1.2em; height: 1.2em; flex: 0 0 auto; color: #6b7280; margin-top: 0.1em; }
+#mainCreate.createCustMob .pvw .plc.sta, #mainCreate.createCustMob.qrStatic .pvw .plc.dyn { display: none; }
+#mainCreate.createCustMob.qrStatic .pvw .plc.sta { display: flex; }
+
+/* preview shortcut: fixed chip with a live mini of the code, above the sticky CTA, shown while the design options are on screen and the finished preview is not */
+/* the shortcut sits a fixed 16px above the sticky footer at every width: the offset mirrors the footer's own box (2 x 1.4rem padding + 1px border + 49.6px button:
+   16px x 1em line + 2 x 1.05em padding) instead of the page's em root, so it tracks rem exactly like the footer and never scales with the 2.083vw root */
+#mainCreate.createCustMob .pvb { position: fixed; right: 2rem; bottom: calc(2.8rem + 50.6px + 18.4px + env(safe-area-inset-bottom, 0px)); z-index: 16; display: flex; align-items: center; gap: 0.8em; background: #ffffff; border: 1px solid #c7d7fe; border-radius: 665px; box-shadow: 0.2em 0.6em 1em -0.2em rgba(0,0,0,0.35); padding: 0.4em 1.6em 0.4em 1.6em; text-decoration: none; transition: opacity 150ms ease-out; font-size: 10px;  }
+/* always shown while customizing, only the enlarged preview (body.cmBig), the keyboard and the side menu hide it */
+/* locked variant: add class "lck" to the shortcut and its size, gap and right offset stop following the 2.083vw root */
+#mainCreate.createCustMob .pvb.lck { font-size: 10px; }
+body.crKb #mainCreate.createCustMob .pvb, body.cmBig #mainCreate.createCustMob .pvb, body.mobNavOpen #mainCreate.createCustMob .pvb { opacity: 0; pointer-events: none; }
+#mainCreate.createCustMob .pvb .mini { width: 4em; height: 4em; display: flex; align-items: center; justify-content: center; background: #f5f8ff;  overflow: hidden; flex: 0 0 auto; border-radius: 0.4rem; border: 1px solid #dae0e8; font-size: 0.85em;}
+#mainCreate.createCustMob .pvb .qrFrm { font-size: 0.14em; width: 20em; flex: 0 0 auto; }
+#mainCreate.createCustMob .pvb .qrLbl { font-size: 2.86em; padding: 0.3em 0.3em 0.35em 0.3em; }
+#mainCreate.createCustMob .pvb .qrFrm.frmBub .qrLbl { padding: 0.3em 0.9em 0.35em 0.9em; margin-top: 0.7em; }
+#mainCreate.createCustMob .pvb .qrFrm.frmRib .qrLbl { padding: 0.3em 1.3em 0.35em 1.3em; margin-top: -0.75em; clip-path: polygon(0 0, 100% 0, calc(100% - 0.55em) 50%, 100% 100%, 0 100%, 0.55em 50%); }
+#mainCreate.createCustMob .pvb .qrFrm.frmSgn { padding-top: 2.8em; }
+#mainCreate.createCustMob .pvb .qrFrm.frmSgn:before { width: 6.4em; height: 3.4em; border-radius: 3.2em 3.2em 0 0; margin-left: -3.2em; -webkit-mask: radial-gradient(circle at 50% 50%, rgba(0,0,0,0) 0.75em, #000 0.9em); mask: radial-gradient(circle at 50% 50%, rgba(0,0,0,0) 0.75em, #000 0.9em); }
+#mainCreate.createCustMob .pvb .qrFrm.frmCrn .qrLbl { padding-top: 0.15em; }
+#mainCreate.createCustMob .pvb .qrFrm.frmRnd .qrLbl { padding: 0.35em 0.3em 0.4em 0.3em; }
+#mainCreate.createCustMob .pvb .txt { font-size: 1.3em; font-weight: 700; color: #1d4ed8; white-space: nowrap; }
+
+/* enlarged preview: selections stay untouched, the big code mirrors the live one */
+#mainCreate.createCustMob .big { display: none; position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 20; align-items: center; justify-content: center; box-sizing: border-box; background: rgba(14,19,17,0.62); padding: 2em 1.6em; }
+#mainCreate.createCustMob .big.on { display: flex; }
+#mainCreate.createCustMob .big .pnl { width: 100%; max-width: 40em; max-height: 100%; box-sizing: border-box; overflow-y: auto; background: #ffffff; border-radius: 2em; box-shadow: 0 3em 6em -2em rgba(14,19,17,0.5); padding: 1.4em 1.6em 1.6em 1.6em; }
+#mainCreate.createCustMob .big .hd { display: flex; align-items: center; justify-content: space-between; gap: 1em; }
+#mainCreate.createCustMob .big .hd .ln1 { font-size: 1.7em; font-weight: 800; color: #0e1311; }
+#mainCreate.createCustMob .big .cls { width: 4em; height: 4em; display: flex; align-items: center; justify-content: center; box-sizing: border-box; color: #374151; border: 1px solid #e3e7ec; border-radius: 1em; margin-right: -0.4em; }
+#mainCreate.createCustMob .big .cls svg { width: 1.8em; height: 1.8em; }
+#mainCreate.createCustMob .big .stg { width: auto; background: linear-gradient(180deg, #ebf6fa 0%, #eef6fa 60%, #f7fafd 100%); border: 1px solid #dae0e8; border-radius: 1.6em; padding: 2em 1.6em; margin-top: 1.2em; }
+#mainCreate.createCustMob .big .stg .qrFrm { font-size: 0.9em; width: 100%; max-width: 27em; }
+#mainCreate.createCustMob .big .scn { display: flex; margin-top: 1.2em; }
+#mainCreate.createCustMob .big .btnWrp { margin-top: 1.4em; }
+#mainCreate.createCustMob .big .btnWrp .btn { display: flex; align-items: center; justify-content: center; font-size: 15px!important; padding-top: 1em; padding-bottom: 1em; text-transform: none; }
+
+/* sticky continue: pill-shaped primary CTA, sticks to the viewport bottom while customizing, steps aside for the keyboard */
+#mainCreate.createCustMob .ftr { position: sticky; bottom: 0; z-index: 16; background: #ffffff; border-top: 1px solid #eceef2; padding: 1.4rem 2rem; margin: 2rem -2rem 0 -2rem; }
+body.crKb #mainCreate.createCustMob .ftr { position: static; }
+#mainCreate.createCustMob .ftr .btn { display: flex; align-items: center; justify-content: center; gap: 0.6em; font-size: 16px!important; font-weight: 600; text-transform: none; padding-top: 1.05em; padding-bottom: 1.05em; }
+#mainCreate.createCustMob .ftr .btn:after {/* border-radius: 665px;*/ }
+#mainCreate.createCustMob .ftr .btn svg { width: 1.15em; height: 1.15em; }
+
+@media all and (max-width: 1299px){
+#mainCreate.createCustMob { margin-top: 71px; }
+}
+@media (max-width: 480px){
+#mainCreate.createCustMob .stp { font-size: 1.67vw; }
+#mainHdr.hdrCust .tipWrp .tipBox { font-size: 2.604vw; }
+#mainCreate.createCustMob .ttl, #mainCreate.createCustMob .dsg, #mainCreate.createCustMob .opt, #mainCreate.createCustMob .pvw { font-size: 2.083vw; }
+}
+
+/* ------------------------------------------------------------------------------------------------------------------------ */
+/* mainCreate Customize Mobile Alt (createCustMobAlt) - create_customize_mobile_alt.html
+/* FROZEN copy of the pre-Mockup-IV createCustMob block (2026-11-30) so this page is independent of the reworked mobile page,
+/* followed by its own desktop-style tile rules
+/* override layer on top of the createCust desktop block: one column, fluid tile rows, collapsed option rows, sticky footer.
+/* .ttl / .dsg / .opt / .pvw are 10px em roots (fonts, radii, spacing in em) and shrink as 2.083vw from 480px down, layout fixed
+/* ------------------------------------------------------------------------------------------------------------------------ */
+body.cmBig { overflow: hidden; }
+/* the fixed header is cleared with a margin that follows the header's own height breakpoints (83px logo band, 71px from 1299px down), padding is the section's own 2rem */
+#mainCreate.createCustMobAlt { background: #ffffff; margin-top: 83px; padding: 2rem 0; }
+#mainCreate.createCustMobAlt .FrmCtr { padding: 0 16px; }
+#mainCreate.createCustMobAlt .cols { display: block; }
+#mainCreate.createCustMobAlt .ctl { width: 100%; }
+#mainCreate.createCustMobAlt .ttl, #mainCreate.createCustMobAlt .dsg, #mainCreate.createCustMobAlt .opt, #mainCreate.createCustMobAlt .pvw { font-size: 10px; }
+
+/* three step strip, the create_mobile_alt step strip (done steps light blue with a check, current step solid) */
+#mainCreate.createCustMobAlt .top { justify-content: flex-start; border: 0; padding: 0; }
+#mainCreate.createCustMobAlt .stp { font-size: 8px; flex-direction: row; justify-content: flex-start; align-items: center; gap: 0.61em; text-align: left; width: auto; max-width: none; flex: 0 0 auto!important; }
+#mainCreate.createCustMobAlt .stp:not(:last-child) { flex: 1 1 auto!important; }
+#mainCreate.createCustMobAlt .stp:not(:last-child):after { content: ""; display: block; flex: 1; min-width: 1.2em; height: 0.25em; background: #e2e6ec; margin: 0 0.4em 0 1em; }
+#mainCreate.createCustMobAlt .stp .num { display: flex; align-items: center; justify-content: center; box-sizing: border-box; flex-shrink: 0; font-size: 1.8em; font-weight: 700; width: 2.55em; height: 2.55em; color: #4b5563; background: #eef1f5; }
+#mainCreate.createCustMobAlt .stp .num svg { display: block; width: 1.1em; height: 1.1em; }
+#mainCreate.createCustMobAlt .stp .ln1 { font-size: 1.8em; font-weight: 500; color: #6b7280; line-height: 1.2em; max-width: none; white-space: nowrap; margin: 0; }
+#mainCreate.createCustMobAlt .stp.cpl .num { color: #2563eb; background: #dbeafe; }
+#mainCreate.createCustMobAlt .stp.on .num { color: #ffffff; background: #2563eb; }
+#mainCreate.createCustMobAlt .stp.on .ln1 { color: #2563eb; font-weight: 700; }
+
+/* title, centered */
+#mainCreate.createCustMobAlt .ttl { display: block; text-align: center; margin-top: 1.8em; }
+#mainCreate.createCustMobAlt .ttl .ln1 { font-size: 2.6em; }
+#mainCreate.createCustMobAlt .ttl .ln2 { font-size: 1.4em; max-width: 26em; margin: 0.35em auto 0 auto; }
+
+/* design categories: three equal cards, icon beside the title, description under both */
+#mainCreate.createCustMobAlt .dsg { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.8em; margin-top: 1.4em; }
+#mainCreate.createCustMobAlt .dsg .itm { border-radius: 1.4em; }
+#mainCreate.createCustMobAlt .dsg .itm label { flex-wrap: wrap; align-items: flex-start; gap: 0 0.6em; padding: 1em 0.8em 1.1em 0.8em; }
+#mainCreate.createCustMobAlt .dsg .itm .ico { width: 3em; height: 3em; }
+#mainCreate.createCustMobAlt .dsg .itm .ico svg { width: 2.8em; height: 2.8em; }
+#mainCreate.createCustMobAlt .dsg .itm .txt { flex: 1 1 0; padding: 0 1.6em 0 0; }
+#mainCreate.createCustMobAlt .dsg .itm .ln1 { font-size: 1.3em; line-height: 1.2em; gap: 0.3em 0.38em; min-height: 1.85em; align-content: center; }
+#mainCreate.createCustMobAlt .dsg .itm .ln2 { flex: 1 0 100%; font-size: 1.1em; line-height: 1.35em; margin-top: 0.55em; }
+#mainCreate.createCustMobAlt .dsg .itm .tag { font-size: 0.77em; padding: 0.2em 0.6em 0.2em 0.6em; }
+#mainCreate.createCustMobAlt .dsg .itm .bdg { right: 0.6em; top: 0.6em; width: 1.6em; height: 1.6em; background-size: 1em 1em; }
+
+/* design options card */
+#mainCreate.createCustMobAlt .opt { margin-top: 1.4em; padding: 1.4em 1.4em 1em 1.4em; border-radius: 1.6em; }
+#mainCreate.createCustMobAlt .opt .hd { flex-wrap: wrap; gap: 0.6em 1em; }
+#mainCreate.createCustMobAlt .opt .hd .ln1 { font-size: 2em; }
+#mainCreate.createCustMobAlt .opt .rst { min-height: 2.83em; box-sizing: border-box; font-size: 1.2em; gap: 0.5em; border-radius: 665px; padding: 0.5em 1em; margin: 0; }
+#mainCreate.createCustMobAlt .opt .rst svg { width: 1.17em; height: 1.17em; }
+#mainCreate.createCustMobAlt .grp { margin-top: 1.2em; padding-top: 1.2em; }
+#mainCreate.createCustMobAlt .opt .hd + .grp { padding-top: 1em; }
+#mainCreate.createCustMobAlt .grp .lbl { font-size: 1.5em; }
+#mainCreate.createCustMobAlt .grp .sub { font-size: 1.2em; margin-top: 0.2em; }
+#mainCreate.createCustMobAlt .til .itm { border-radius: 1em; }
+#mainCreate.createCustMobAlt .til .cap { font-size: 1.05em; max-width: 100%; overflow: hidden; text-overflow: ellipsis; margin-top: 0.38em; }
+#mainCreate.createCustMobAlt .til .itm .bdg { width: 2em; height: 2em; background-size: 1.2em 1.2em; right: -0.7em; top: -0.7em; }
+
+/* frame carousel: small round arrows flank a swipe track that always shows five fluid tiles */
+#mainCreate.createCustMobAlt .car { gap: 0.4em; margin: 0.8em -0.6em 0 -0.6em; }
+#mainCreate.createCustMobAlt .car .arw { width: 2.8em; height: 2.8em; }
+#mainCreate.createCustMobAlt .car .arw svg { width: 1.4em; height: 1.4em; }
+#mainCreate.createCustMobAlt .car .trk { overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: none; margin: 0; padding: 1em 0.4em; scroll-padding: 0 0.4em; }
+#mainCreate.createCustMobAlt .car .trk::-webkit-scrollbar { display: none; }
+#mainCreate.createCustMobAlt .car.start:not(.end) .trk, #mainCreate.createCustMobAlt .car.end:not(.start) .trk, #mainCreate.createCustMobAlt .car:not(.start):not(.end) .trk { -webkit-mask: none; mask: none; }
+#mainCreate.createCustMobAlt .car .trk .til { display: flex; flex-wrap: nowrap; width: auto; gap: 0.6em; margin: 0; }
+#mainCreate.createCustMobAlt .til .itm { scroll-snap-align: start; }
+#mainCreate.createCustMobAlt .frmLst .itm { flex: 0 0 calc((100% - 2.4em) / 5); width: auto; height: auto; aspect-ratio: 1 / 1; }
+#mainCreate.createCustMobAlt .frmLst .itm + .itm { margin-left: 0; }
+#mainCreate.createCustMobAlt .frmLst .itm label { padding: 0.4em 0.2em; }
+#mainCreate.createCustMobAlt .frmLst .qrFrm { font-size: 0.24em; width: 58%; }
+#mainCreate.createCustMobAlt .frmLst .qrFrm .qrLbl { font-size: 2.8em; }
+#mainCreate.createCustMobAlt .frmTxt { gap: 1em; margin-top: 0.2em; }
+#mainCreate.createCustMobAlt .frmTxt label { font-size: 1.3em; margin: 0; }
+#mainCreate.createCustMobAlt .frmTxt input, #mainCreate.createCustMobAlt .adv .fld input[type=text] { font-family: "Inter2Third", "Inter", "Helvetica Neue", Arial, sans-serif; font-size: max(16px, 2.4em); height: 1.75em; line-height: 1.75em; padding: 0 0.5em; margin: 0; }
+#mainCreate.createCustMobAlt .frmTxt input { flex: 1 1 0; width: auto; }
+#mainCreate.createCustMobAlt .frmTxt .cnt { font-size: 1.2em; margin: 0; }
+
+/* colors: label + advanced colors pill, then all seven fluid theme tiles on one row */
+#mainCreate.createCustMobAlt .colors .hd { align-items: center; gap: 1em; }
+#mainCreate.createCustMobAlt .colors .hd .txt { padding-right: 0; }
+#mainCreate.createCustMobAlt .advBtn { min-height: 2.72em; box-sizing: border-box; font-size: 1.25em; gap: 0.48em; border-radius: 665px; padding: 0.48em 0.88em; margin: 0; }
+#mainCreate.createCustMobAlt .advBtn svg { width: 1.2em; height: 1.2em; }
+#mainCreate.createCustMobAlt .advBtn svg.chv { width: 1.04em; height: 1.04em; }
+#mainCreate.createCustMobAlt .colors .clrLst { flex-wrap: nowrap; gap: 0.5em; margin-top: 1em; }
+#mainCreate.createCustMobAlt .clrLst .itm { flex: 1 1 0; min-width: 0; width: auto; height: auto; aspect-ratio: 1 / 1; }
+#mainCreate.createCustMobAlt .clrLst .itm + .itm { margin-left: 0; }
+#mainCreate.createCustMobAlt .clrLst .itm label { padding: 0.2em 0.1em; }
+#mainCreate.createCustMobAlt .clrLst .cap { letter-spacing: -0.01em; }
+#mainCreate.createCustMobAlt .clrLst .qrSvg { width: 42%; height: auto; }
+#mainCreate.createCustMobAlt .adv { margin-top: 1em; padding: 1.2em; border-radius: 1.2em; }
+#mainCreate.createCustMobAlt .adv .flds { display: block; }
+#mainCreate.createCustMobAlt .adv .fld { display: flex; align-items: center; gap: 0.8em; }
+#mainCreate.createCustMobAlt .adv .fld + .fld { margin-top: 1em; }
+#mainCreate.createCustMobAlt .adv .fld label { flex: 0 0 30%; font-size: 1.3em; }
+#mainCreate.createCustMobAlt .adv .fld .in { flex: 1 1 0; min-width: 0; gap: 8px; margin: 0; }
+#mainCreate.createCustMobAlt .adv .fld input[type=color] { width: 42px; height: 42px; }
+#mainCreate.createCustMobAlt .adv .nte { font-size: 1.2em; margin-top: 1em; }
+
+/* collapsed option rows (pattern, corners): plain icon, label, chevron; one row height */
+#mainCreate.createCustMobAlt .exp .bar { display: flex; align-items: center; gap: 1em; min-height: 3.6em; text-decoration: none; color: #0e1311; padding: 0; margin: -1em 0; }
+#mainCreate.createCustMobAlt .exp .ico { width: 3em; height: 3em; display: flex; align-items: center; justify-content: center; color: #0e1311; flex: 0 0 auto; }
+#mainCreate.createCustMobAlt .exp .ico svg { display: block; width: 2.2em; height: 2.2em; }
+#mainCreate.createCustMobAlt .exp .bar .txt { flex: 1 1 0; min-width: 0; }
+#mainCreate.createCustMobAlt .exp .bar .lbl { display: block; }
+#mainCreate.createCustMobAlt .exp .chv { width: 3.2em; height: 3.2em; display: flex; align-items: center; justify-content: center; color: #0e1311; flex: 0 0 auto; margin-right: -0.8em; }
+#mainCreate.createCustMobAlt .exp .chv svg { display: block; width: 2em; height: 2em; transition: transform 150ms ease-out; }
+#mainCreate.createCustMobAlt .exp.open .chv svg { transform: rotate(180deg); }
+#mainCreate.createCustMobAlt .exp .bd { display: none; padding-top: 1.2em; }
+#mainCreate.createCustMobAlt .exp.open .bd { display: block; }
+#mainCreate.createCustMobAlt .patLst, #mainCreate.createCustMobAlt .crnLst { gap: 3%; }
+#mainCreate.createCustMobAlt .patLst .itm, #mainCreate.createCustMobAlt .crnLst .itm { aspect-ratio: 1 / 1; }
+#mainCreate.createCustMobAlt .patLst .itm + .itm, #mainCreate.createCustMobAlt .crnLst .itm + .itm { margin-left: 0; }
+#mainCreate.createCustMobAlt .patLst svg, #mainCreate.createCustMobAlt .crnLst svg { width: 46%; }
+/* logo: toggle at the row start, label + description, no chevron; the upload box opens under it */
+#mainCreate.createCustMobAlt .logo .row { align-items: center; gap: 1.2em; }
+#mainCreate.createCustMobAlt .tgl { width: 4.4em; height: 2.6em; padding: 0.3em; margin: 0 0 0 0.2em; }
+#mainCreate.createCustMobAlt .tgl i { width: 2em; height: 2em; }
+#mainCreate.createCustMobAlt .tgl:has(input:checked) i { margin-left: 1.8em; }
+#mainCreate.createCustMobAlt .logo .row .txt { flex: 1 1 0; min-width: 0; }
+#mainCreate.createCustMobAlt .lgoBox { margin-top: 1.2em; }
+#mainCreate.createCustMobAlt .upl { border-radius: 1.2em; padding: 1.6em 1.2em; }
+#mainCreate.createCustMobAlt .upl svg { width: 2.6em; height: 2.6em; }
+#mainCreate.createCustMobAlt .upl .ln1 { font-size: 1.35em; margin-top: 0.6em; }
+#mainCreate.createCustMobAlt .upl .ln2 { font-size: 1.2em; margin-top: 0.33em; }
+#mainCreate.createCustMobAlt .uplPrv { gap: 1.4em; }
+#mainCreate.createCustMobAlt .uplPrv img { width: 5.2em; height: 5.2em!important; border-radius: 1em; padding: 0.4em; }
+#mainCreate.createCustMobAlt .uplPrv .txt { padding-left: 0; }
+#mainCreate.createCustMobAlt .uplPrv .nme { font-size: 1.4em; }
+#mainCreate.createCustMobAlt .uplPrv .act { gap: 1.6em; margin-top: 0.3em; }
+#mainCreate.createCustMobAlt .uplPrv .act a, #mainCreate.createCustMobAlt .uplPrv .act label { font-size: 1.3em; gap: 0.38em; }
+#mainCreate.createCustMobAlt .uplPrv .act .rmv { margin-left: 0; }
+#mainCreate.createCustMobAlt .uplPrv .act svg { width: 1.08em; height: 1.08em; }
+#mainCreate.createCustMobAlt .lgoBox .nte { font-size: 1.2em; margin-top: 1em; }
+#mainCreate.createCustMobAlt .lgoBox .nte svg { width: 1.25em; height: 1.25em; margin: 0.17em 0.58em 0 0; }
+
+/* finished preview: heading + scan pill, then a narrow code column | benefits with strong green checks */
+#mainCreate.createCustMobAlt .pvw { display: block; width: 100%; margin: 1.4em 0 0 0; }
+#mainCreate.createCustMobAlt .pvIn { position: static; padding: 1.2em 1.2em 1.2em 1.2em; border-radius: 1.6em; }
+#mainCreate.createCustMobAlt .pvw .hd { flex-wrap: wrap; gap: 0.8em 1em; }
+#mainCreate.createCustMobAlt .pvw .hd .ln1 { font-size: 1.8em; }
+#mainCreate.createCustMobAlt .scn { display: inline-flex; align-items: center; gap: 0.5em; max-width: 100%; box-sizing: border-box; background: #ecfdf5; border: 1px solid #bbf7d0; border-radius: 665px; padding: 0.4em 0.6em 0.4em 0.9em; }
+#mainCreate.createCustMobAlt .scn .ico { display: flex; align-items: center; justify-content: center; color: #16a34a; flex: 0 0 auto; }
+#mainCreate.createCustMobAlt .scn .ico svg { display: block; width: 1.5em; height: 1.5em; }
+#mainCreate.createCustMobAlt .scn .ico svg.w { display: none; }
+#mainCreate.createCustMobAlt .scn .msg { min-width: 0; font-size: 1.2em; font-weight: 600; color: #15803d; line-height: 1.3em; }
+#mainCreate.createCustMobAlt .scn .tipWrp { position: static; }
+#mainCreate.createCustMobAlt .scn .tipWrp .tipIco { width: 2.8em; height: 2.8em; color: #15803d; margin: -0.6em -0.5em -0.6em -0.2em; }
+#mainCreate.createCustMobAlt .scn .tipWrp .tipIco svg { width: 1.6em; height: 1.6em; }
+#mainCreate.createCustMobAlt .scn.warn { background: #fffbeb; border-color: #fde68a; }
+#mainCreate.createCustMobAlt .scn.warn .ico { color: #d97706; }
+#mainCreate.createCustMobAlt .scn.warn .ico svg.k { display: none; }
+#mainCreate.createCustMobAlt .scn.warn .ico svg.w { display: block; }
+#mainCreate.createCustMobAlt .scn.warn .msg { color: #92400e; }
+#mainCreate.createCustMobAlt .scn.warn .tipWrp .tipIco { color: #d97706; }
+/* scan-quality tooltip: navy card anchored to the pill's right edge so it never leaves the viewport, closed by default, close icon */
+#mainCreate.createCustMobAlt .pvw .hd { position: relative; }
+#mainCreate.createCustMobAlt .tipWrp .tipBox { right: 0; top: calc(100% + 0.9em); width: min(23em, calc(100vw - 4.4em)); font-size: 1.25em; color: #ffffff; background: #0e1b36; border-radius: 1em; padding: 1em 2.8em 1em 1.1em; box-shadow: 0 1.2em 2.4em -1em rgba(14,27,54,0.5); }
+#mainCreate.createCustMobAlt .tipWrp .tipBox:before { right: 1.6em; border-bottom-color: #0e1b36; }
+#mainCreate.createCustMobAlt .tipWrp .tipBox .hdg { display: block; font-size: 1.05em; font-weight: 700; margin-bottom: 0.3em; }
+#mainCreate.createCustMobAlt .tipWrp .tipBox .cls { position: absolute; right: 0.5em; top: 0.5em; width: 2em; height: 2em; display: flex; align-items: center; justify-content: center; color: #ffffff; border-radius: 665px; }
+#mainCreate.createCustMobAlt .tipWrp .tipBox .cls svg { width: 1.1em; height: 1.1em; }
+#mainCreate.createCustMobAlt .tipWrp .tipBox .tipTxt.warn { display: none; }
+#mainCreate.createCustMobAlt .scn.warn .tipBox .tipTxt.ok { display: none; }
+#mainCreate.createCustMobAlt .scn.warn .tipBox .tipTxt.warn { display: inline; }
+#mainCreate.createCustMobAlt .pvr { display: flex; align-items: center; gap: 1.6em; margin-top: 1em; }
+#mainCreate.createCustMobAlt .pvr .cod { flex: 0 0 38%; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 0.8em; }
+#mainCreate.createCustMobAlt .pvw .stg { width: 64%; box-sizing: border-box; background: none; border: 0; border-radius: 0; padding: 0; margin-top: 0; }
+#mainCreate.createCustMobAlt .pvw .stg .qrFrm { font-size: 0.52em; width: 100%; max-width: none; }
+#mainCreate.createCustMobAlt .enl { display: flex; align-items: center; justify-content: center; gap: 0.48em; width: 80%; box-sizing: border-box; min-height: 2.88em; font-size: 1.25em; font-weight: 700; color: #0e1311; text-decoration: none; background: #eef2f7; border-radius: 0.8em; padding: 0.48em 0.8em; }
+#mainCreate.createCustMobAlt .enl svg { width: 1.2em; height: 1.2em; flex: 0 0 auto; }
+#mainCreate.createCustMobAlt .pvr .ben { flex: 1 1 0; min-width: 0; align-self: stretch; display: flex; align-items: center; border-left: 1px solid #e5e7eb; padding-left: 1.6em; }
+#mainCreate.createCustMobAlt .pvw .bnf { display: flex; flex-direction: column; gap: 1.2em; margin-top: 0; padding: 0; }
+#mainCreate.createCustMobAlt .pvw .bnf li { gap: 0.6em; font-size: 1.3em; color: #0e1311; line-height: 1.35em; max-width: 16em; }
+#mainCreate.createCustMobAlt .pvw .bnf li + li { margin-top: 0; }
+#mainCreate.createCustMobAlt .pvw .bnf li svg { display: block; width: 1.3em; height: 1.3em; flex: 0 0 auto; color: #16a34a; margin-top: 0.1em; }
+/* activation line: readable gray, info icon; .dyn by default, #mainCreate.qrStatic shows .sta instead (final copy swapped in at integration) */
+#mainCreate.createCustMobAlt .pvw .plc { display: flex; align-items: flex-start; gap: 0.5em; font-size: 1.2em; color: #374151; text-align: left; line-height: 1.4em; margin-top: 1em; }
+#mainCreate.createCustMobAlt .pvw .plc svg { display: block; width: 1.2em; height: 1.2em; flex: 0 0 auto; color: #6b7280; margin-top: 0.1em; }
+#mainCreate.createCustMobAlt .pvw .plc.sta, #mainCreate.createCustMobAlt.qrStatic .pvw .plc.dyn { display: none; }
+#mainCreate.createCustMobAlt.qrStatic .pvw .plc.sta { display: flex; }
+
+/* preview shortcut: fixed chip with a live mini of the code, above the sticky CTA, shown while the design options are on screen and the finished preview is not */
+#mainCreate.createCustMobAlt .pvb { position: fixed; right: 1.6em; bottom: calc(8.4em + env(safe-area-inset-bottom, 0px)); z-index: 11; display: flex; align-items: center; gap: 0.8em; background: #ffffff; border: 1px solid #c7d7fe; border-radius: 665px; box-shadow: 0 1em 2.4em -1em rgba(14,19,17,0.4); padding: 0.4em 1.6em 0.4em 1.6em; text-decoration: none; opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity 150ms ease-out, transform 150ms ease-out; }
+#mainCreate.createCustMobAlt .pvb.on { opacity: 1; transform: none; pointer-events: auto; }
+body.crKb #mainCreate.createCustMobAlt .pvb, body.cmBig #mainCreate.createCustMobAlt .pvb, body.mobNavOpen #mainCreate.createCustMobAlt .pvb { opacity: 0; pointer-events: none; }
+#mainCreate.createCustMobAlt .pvb .mini { width: 4em; height: 4em; display: flex; align-items: center; justify-content: center; background: #f5f8ff; border-radius: 665px; overflow: hidden; flex: 0 0 auto; }
+#mainCreate.createCustMobAlt .pvb .qrFrm { font-size: 0.14em; width: 20em; flex: 0 0 auto; }
+#mainCreate.createCustMobAlt .pvb .qrLbl { font-size: 2.86em; padding: 0.3em 0.3em 0.35em 0.3em; }
+#mainCreate.createCustMobAlt .pvb .qrFrm.frmBub .qrLbl { padding: 0.3em 0.9em 0.35em 0.9em; margin-top: 0.7em; }
+#mainCreate.createCustMobAlt .pvb .qrFrm.frmRib .qrLbl { padding: 0.3em 1.3em 0.35em 1.3em; margin-top: -0.75em; clip-path: polygon(0 0, 100% 0, calc(100% - 0.55em) 50%, 100% 100%, 0 100%, 0.55em 50%); }
+#mainCreate.createCustMobAlt .pvb .qrFrm.frmSgn { padding-top: 2.8em; }
+#mainCreate.createCustMobAlt .pvb .qrFrm.frmSgn:before { width: 6.4em; height: 3.4em; border-radius: 3.2em 3.2em 0 0; margin-left: -3.2em; -webkit-mask: radial-gradient(circle at 50% 50%, rgba(0,0,0,0) 0.75em, #000 0.9em); mask: radial-gradient(circle at 50% 50%, rgba(0,0,0,0) 0.75em, #000 0.9em); }
+#mainCreate.createCustMobAlt .pvb .qrFrm.frmCrn .qrLbl { padding-top: 0.15em; }
+#mainCreate.createCustMobAlt .pvb .qrFrm.frmRnd .qrLbl { padding: 0.35em 0.3em 0.4em 0.3em; }
+#mainCreate.createCustMobAlt .pvb .txt { font-size: 1.25em; font-weight: 700; color: #1d4ed8; white-space: nowrap; }
+
+/* enlarged preview: selections stay untouched, the big code mirrors the live one */
+#mainCreate.createCustMobAlt .big { display: none; position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 20; align-items: center; justify-content: center; box-sizing: border-box; background: rgba(14,19,17,0.62); padding: 2em 1.6em; }
+#mainCreate.createCustMobAlt .big.on { display: flex; }
+#mainCreate.createCustMobAlt .big .pnl { width: 100%; max-width: 40em; max-height: 100%; box-sizing: border-box; overflow-y: auto; background: #ffffff; border-radius: 2em; box-shadow: 0 3em 6em -2em rgba(14,19,17,0.5); padding: 1.4em 1.6em 1.6em 1.6em; }
+#mainCreate.createCustMobAlt .big .hd { display: flex; align-items: center; justify-content: space-between; gap: 1em; }
+#mainCreate.createCustMobAlt .big .hd .ln1 { font-size: 1.7em; font-weight: 800; color: #0e1311; }
+#mainCreate.createCustMobAlt .big .cls { width: 4em; height: 4em; display: flex; align-items: center; justify-content: center; box-sizing: border-box; color: #374151; border: 1px solid #e3e7ec; border-radius: 1em; margin-right: -0.4em; }
+#mainCreate.createCustMobAlt .big .cls svg { width: 1.8em; height: 1.8em; }
+#mainCreate.createCustMobAlt .big .stg { width: auto; background: linear-gradient(180deg, #ebf6fa 0%, #eef6fa 60%, #f7fafd 100%); border: 1px solid #dae0e8; border-radius: 1.6em; padding: 2em 1.6em; margin-top: 1.2em; }
+#mainCreate.createCustMobAlt .big .stg .qrFrm { font-size: 0.9em; width: 100%; max-width: 27em; }
+#mainCreate.createCustMobAlt .big .scn { display: flex; margin-top: 1.2em; }
+#mainCreate.createCustMobAlt .big .btnWrp { margin-top: 1.4em; }
+#mainCreate.createCustMobAlt .big .btnWrp .btn { display: flex; align-items: center; justify-content: center; font-size: 15px!important; padding-top: 1em; padding-bottom: 1em; }
+
+/* sticky continue, the approved step footer pattern: sticks to the viewport bottom, steps aside for the keyboard */
+#mainCreate.createCustMobAlt .ftr { position: sticky; bottom: 0; z-index: 11; background: #ffffff; border-top: 1px solid #eceef2; padding: 1.4rem 0; margin-top: 2rem; }
+body.crKb #mainCreate.createCustMobAlt .ftr { position: static; }
+#mainCreate.createCustMobAlt .ftr .btn { display: flex; align-items: center; justify-content: center; gap: 0.6em; font-size: 16px!important; padding-top: 1.05em; padding-bottom: 1.05em; }
+#mainCreate.createCustMobAlt .ftr .btn svg { width: 1.15em; height: 1.15em; }
+
+@media all and (max-width: 1299px){
+#mainCreate.createCustMobAlt { margin-top: 71px; }
+}
+@media (max-width: 480px){
+#mainCreate.createCustMobAlt .stp { font-size: 1.67vw; }
+#mainCreate.createCustMobAlt .ttl, #mainCreate.createCustMobAlt .dsg, #mainCreate.createCustMobAlt .opt, #mainCreate.createCustMobAlt .pvw { font-size: 2.083vw; }
+}
+
+/* ------------------------------------------------------------------------------------------------------------------------ */
+/* desktop-style tiles (createCust <=640 / <=480 rules in em of the .opt root) */
+#mainCreate.createCustMobAlt .til .itm { border-radius: 1.2em; }
+#mainCreate.createCustMobAlt .til .cap { font-size: 1.15em; letter-spacing: 0; margin-top: 0.35em; }
+#mainCreate.createCustMobAlt .til .itm .bdg { width: 2.2em; height: 2.2em; background-size: 1.3em 1.3em; right: -0.8em; top: -0.8em; }
+/* frame carousel: desktop arrows + masked track; the track is 9.6em narrower than the group (arrows + margins + padding), so tiles are sized against the group width */
+#mainCreate.createCustMobAlt .car { gap: 0; margin: 1em 0 0 0; }
+#mainCreate.createCustMobAlt .car .arw { width: 3.6em; height: 3.6em; }
+#mainCreate.createCustMobAlt .car .arw svg { width: 1.6em; height: 1.6em; }
+#mainCreate.createCustMobAlt .car .trk { scroll-behavior: smooth; scroll-snap-type: none; margin: 0 1em; padding: 1em 0.2em; }
+#mainCreate.createCustMobAlt .car.start:not(.end) .trk { -webkit-mask: linear-gradient(to right, #000 calc(100% - 3.2em), rgba(0,0,0,0)); mask: linear-gradient(to right, #000 calc(100% - 3.2em), rgba(0,0,0,0)); }
+#mainCreate.createCustMobAlt .car.end:not(.start) .trk { -webkit-mask: linear-gradient(to left, #000 calc(100% - 3.2em), rgba(0,0,0,0)); mask: linear-gradient(to left, #000 calc(100% - 3.2em), rgba(0,0,0,0)); }
+#mainCreate.createCustMobAlt .car:not(.start):not(.end) .trk { -webkit-mask: linear-gradient(to right, rgba(0,0,0,0), #000 3.2em, #000 calc(100% - 3.2em), rgba(0,0,0,0)); mask: linear-gradient(to right, rgba(0,0,0,0), #000 3.2em, #000 calc(100% - 3.2em), rgba(0,0,0,0)); }
+#mainCreate.createCustMobAlt .car .trk .til { gap: 0; }
+#mainCreate.createCustMobAlt .frmLst .itm { flex: 0 0 calc((100% + 9.6em) * 0.176); width: calc((100% + 9.6em) * 0.176); height: auto; aspect-ratio: 1 / 1; }
+#mainCreate.createCustMobAlt .frmLst .itm + .itm { margin-left: calc((100% + 9.6em) * 0.03); }
+#mainCreate.createCustMobAlt .frmLst .itm label { padding: 0.6em 0.4em; }
+#mainCreate.createCustMobAlt .frmLst .qrFrm { font-size: 0.2em; width: 60%; }
+#mainCreate.createCustMobAlt .frmLst .qrFrm .qrLbl { font-size: 3.5em; }
+/* color themes: wrapping 5-per-row grid */
+#mainCreate.createCustMobAlt .colors .clrLst { flex-wrap: wrap; gap: 1em 3%; margin-top: 1.4em; }
+#mainCreate.createCustMobAlt .clrLst .itm { flex: 0 0 17.6%; width: 17.6%; min-width: 0; height: auto; aspect-ratio: 1 / 1; }
+#mainCreate.createCustMobAlt .clrLst .itm label { padding: 0; }
+#mainCreate.createCustMobAlt .clrLst .qrSvg { width: 38%; height: auto; }
+
+/* ------------------------------------------------------------------------------------------------------------------------ */
+/* mainCreate Customize Mobile Hztab (createCustMobHztab) - create_customize_mobile_hztab.html
+/* same page as createCustMob, but the floating Preview QR shortcut is a vertical tab stuck to the right edge of the viewport:
+/* thumbnail on top, label reading bottom-to-top, rounded + bordered on its left side only
+/* ------------------------------------------------------------------------------------------------------------------------ */
+#mainCreate.createCustMobHztab .pvb { right: 0; flex-direction: column; gap: 0.7em; border-right: 0; border-radius: 1.2em 0 0 1.2em; box-shadow: -0.6em 0.8em 2.4em -1em rgba(14,19,17,0.4); padding: 0.8em 0.6em 1em 0.7em; }
+#mainCreate.createCustMobHztab .pvb .txt { writing-mode: vertical-rl; transform: rotate(180deg); line-height: 1; }
+
+/* ------------------------------------------------------------------------------------------------------------------------ */
+/* mainCreate Customize Mobile Inline (createCustMobInl) - create_customize_mobile_inline.html
+/* same page as createCustMob, but the Preview QR shortcut is static inside the sticky footer, above the CTA: right-aligned with
+/* the button, 1.4rem between the two (the footer's own padding), so it scrolls and steps aside for the keyboard with the footer
+/* ------------------------------------------------------------------------------------------------------------------------ */
+#mainCreate.createCustMobInl .ftr { display: flex; flex-direction: column; align-items: flex-end; gap: 1.4rem; }
+#mainCreate.createCustMobInl .ftr .pvb { position: static; display: inline-flex; opacity: 1; pointer-events: auto; transform: none; box-shadow: 0.2em 0.6em 1em -0.2em rgba(0, 0, 0, 0.155); }
+#mainCreate.createCustMobInl .ftr .btn { align-self: stretch; }
+/* enlarged preview open: the shortcut is removed from the footer so the footer shrinks to the CTA alone */
+body.cmBig #mainCreate.createCustMobInl .ftr .pvb { display: none; }

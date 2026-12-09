@@ -1746,10 +1746,9 @@ jQuery(document).ready(function($) {
 			theV = $.trim(theV).replace(/^#?/, '#');
 			return /^#[0-9a-f]{6}$/i.test(theV) ? theV.toLowerCase() : null;
 		}
-		//one color var feeds the preview, the frame thumbnails and both advanced inputs
+		//one color var feeds the preview and both advanced inputs (the frame thumbnails keep their own fixed colors)
 		function cuSetVar(theVar, theVal) {
 			$cuQr.css(theVar, theVal);
-			$cu.find('.frmLst').css(theVar, theVal);
 			$cu.find('.adv input[data-var="' + theVar + '"]').each(function() {
 				$(this).val($(this).is('[type=color]') ? theVal : theVal.toUpperCase()).removeClass('error');
 			});
@@ -1890,6 +1889,131 @@ jQuery(document).ready(function($) {
 		});
 		$(document).on('keydown', function(e) {
 			if (e.key === 'Escape') $cu.find('.tipWrp').removeClass('on');
+		});
+	}
+
+
+	//create step 3 mobile (create_customize_mobile.html) - runs on top of the createCust block: collapsed rows, scan check, preview shortcut + enlarged preview, keyboard-aware footer
+	if ($('#mainCreate.createCustMob, #mainCreate.createCustMobAlt').length) {
+		var $cm = $('#mainCreate.createCustMob, #mainCreate.createCustMobAlt');
+		var $cmQr = $cm.find('.pvw .stg .qrFrm').first();
+		var $cmHlp = $('#mainHdr.hdrCust .tipWrp');
+
+		//the selected frame starts fully in view on narrow screens (the track otherwise opens at its first tile)
+		var $frk = $cm.find('.car .trk');
+		var $frs = $frk.find('input:checked').closest('.itm');
+		if ($frs.length) {
+			var theFr = $frs[0].getBoundingClientRect(), theTr = $frk[0].getBoundingClientRect();
+			if (theFr.right > theTr.right - 14) $frk.scrollLeft($frk.scrollLeft() + theFr.left - theTr.left - 14);
+		}
+
+		//collapsed option rows (advanced colors keeps the shared advBtn toggle)
+		$cm.find('.exp > .bar').not('.advBtn').on('click', function(e) {
+			e.preventDefault();
+			var $x = $(this).closest('.exp');
+			var theOn = !$x.hasClass('open');
+			$x.toggleClass('open', theOn);
+			$(this).attr('aria-expanded', theOn ? 'true' : 'false');
+		});
+
+		//scan quality: contrast between the code and background colors, low-contrast or inverted combinations warn
+		function cmLum(theHex) {
+			var theC = [1, 3, 5].map(function(i) {
+				var v = parseInt(theHex.substr(i, 2), 16) / 255;
+				return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+			});
+			return 0.2126 * theC[0] + 0.7152 * theC[1] + 0.0722 * theC[2];
+		}
+		function cmScan() {
+			var theFg = $.trim($cmQr[0].style.getPropertyValue('--qrFg')) || '#0e1311';
+			var theBg = $.trim($cmQr[0].style.getPropertyValue('--qrBg')) || '#ffffff';
+			var theLf = cmLum(theFg), theLb = cmLum(theBg);
+			var theRatio = (Math.max(theLf, theLb) + 0.05) / (Math.min(theLf, theLb) + 0.05);
+			var theMsg = 'Looks good to scan', theWarn = false;
+			if (theRatio < 3) { theMsg = 'Low contrast, may not scan'; theWarn = true; }
+			else if (theLf > theLb) { theMsg = 'Light code on dark, may not scan'; theWarn = true; }
+			$cm.find('.scn').toggleClass('warn', theWarn).find('.msg').text(theMsg);
+			$cmHlp.toggleClass('warn', theWarn);
+		}
+		$cm.on('change input', '.opt input', cmScan);
+		cmScan();
+
+		//enlarged preview, opened from "tap to enlarge" or the shortcut chip; closes on the x, the button, the backdrop or Escape
+		var $big = $cm.find('.big');
+		function cmBig(theOn) {
+			$big.toggleClass('on', theOn);
+			$('body').toggleClass('cmBig', theOn);
+		}
+		$cm.find('.enl, .pvb').on('click', function(e) {
+			e.preventDefault();
+			cmBig(true);
+		});
+		$big.on('click', function(e) {
+			if ($(e.target).closest('.pnl').length && !$(e.target).closest('.cls, .bck').length) return;
+			e.preventDefault();
+			cmBig(false);
+		});
+		$(document).on('keydown', function(e) {
+			if (e.key === 'Escape') cmBig(false);
+		});
+
+		//preview shortcut: always on for createCustMob pages (only the enlarged preview hides it, see body.cmBig), the alt page still shows it while the design options are on screen and the finished preview is not
+		var $pvb = $cm.find('.pvb');
+		if (!$cm.is('.createCustMobAlt')) {
+			$pvb.addClass('on');
+		} else if (window.IntersectionObserver) {
+			var cmOptVis = false, cmPvwVis = false;
+			var cmPvbSync = function() {
+				$pvb.toggleClass('on', cmOptVis && !cmPvwVis);
+			};
+			new IntersectionObserver(function(en) {
+				cmOptVis = en[0].isIntersecting;
+				cmPvbSync();
+			}).observe($cm.find('.opt')[0]);
+			new IntersectionObserver(function(en) {
+				cmPvwVis = en[0].isIntersecting;
+				cmPvbSync();
+			}, { threshold: 0.35 }).observe($cm.find('.pvIn')[0]);
+		}
+
+		//scan-quality tooltip: taps inside it stay open, its close icon (and the shared outside-tap / Escape handlers) close it
+		$cm.on('click', '.tipBox', function(e) {
+			e.stopPropagation();
+		});
+		$cm.on('click', '.tipBox .cls', function(e) {
+			e.preventDefault();
+			$(this).closest('.tipWrp').removeClass('on');
+		});
+
+		//header help: the corner icon opens the same scan-quality tooltip (ok / warn text follows the pill), one tooltip open at a time, outside tap / Escape / its close icon close it
+		$cmHlp.on('click', '.tipIco', function(e) {
+			e.preventDefault();
+			e.stopPropagation();
+			$cm.find('.tipWrp').removeClass('on');
+			$cmHlp.toggleClass('on');
+		});
+		$cmHlp.on('click', '.tipBox', function(e) {
+			e.stopPropagation();
+		});
+		$cmHlp.on('click', '.tipBox .cls', function(e) {
+			e.preventDefault();
+			$cmHlp.removeClass('on');
+		});
+		$cm.on('click', '.tipWrp .tipIco', function() {
+			$cmHlp.removeClass('on');
+		});
+		$(document).on('click', function() {
+			$cmHlp.removeClass('on');
+		});
+		$(document).on('keydown', function(e) {
+			if (e.key === 'Escape') $cmHlp.removeClass('on');
+		});
+
+		//keyboard: the sticky footer and the shortcut step aside while a text field has focus
+		$cm.on('focusin focusout', 'input[type=text], textarea', function() {
+			setTimeout(function() {
+				$('body').toggleClass('crKb', $(document.activeElement).is('input[type=text], textarea'));
+			}, 0);
 		});
 	}
 

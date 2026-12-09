@@ -104,8 +104,8 @@ Still missing, in rough order:
   PM had cut it, but the ready banner it relied on vanishes after a search
   or sort, and phones have no sidebar — there was no way to create.
 - **Codes download in their step-3 design** since 2026-11-24 (`design`
-  column). Codes saved before that, or made on a phone, download plain as
-  they always did.
+  column). Codes saved before that, or made on a phone before 2026-12-09
+  (when phones got their own step 3), download plain as they always did.
 - **Hosted types show their short link and scan count** in the
   dashboard (since 2026-10-23).
 - **The dashboard has no phone layout.** The table scrolls sideways below
@@ -715,11 +715,100 @@ the mobile ones; only layout differs (`useDesktop()`).
   ("Tracking unavailable" since 2026-11-19);
   hosted codes count real visits (zero so far because of the domain).
 
+## Step 3 Customize on phones — create_customize_mobile_stacked.html, 2026-12-09 (JB, Monday 5790366810)
+
+Phones now get step 3 (`MobileStepDesign.tsx`). Before this, a phone's Next
+saved straight from step 2 and phone codes stayed plain. The phone step
+shares everything below the markup with desktop:
+- the renderer (`qrArt.ts`);
+- `designIssue`;
+- the design draft;
+- the save/paywall path.
+
+So the main preview, the Preview QR thumbnail, the enlarged view and the
+download are the same drawing. The desktop markup did not change. Its
+1440px skeleton before and after this work is identical, apart from the
+random short-link slug in the QR paths.
+
+Two wizard changes apply to **both** layouts:
+- **Back from checkout restores the creator.** A `back_forward` load with a
+  pending-QR stash for the URL's type puts back the content, the design and
+  the slug (JB: returning from checkout must not lose selections).
+- **A ref guards `save()`**, so two quick taps cannot insert two codes.
+
+### Divergences and open questions
+
+- **The header Help icon opens `/help` in a new tab.** In the mockup it
+  opens the scan-quality tooltip; JB asked for the two to do different
+  things. *Question for JB:* is the Help Center the right target?
+- **Branded Designs is disabled**, as on desktop.
+- **The Preview QR shortcut hides** while at least 35% of the main preview
+  is visible above the sticky footer, and comes back once the customer
+  scrolls away (JB). The mockup's inline variant shows it all the time.
+- **There is nothing below Continue to Download but the safe area** (JB).
+  The mockup leaves about 80px blank there.
+- **The previews draw the customer's real code**, short link included, where
+  the mockup uses a sample symbol.
+- **Frame tiles are real miniatures.** They keep the default colours and the
+  "Scan me!" label, as the mockup's updated `main.js` does. Desktop tiles
+  still follow the design, because JB said to leave desktop unchanged.
+- **The "Scan me!" label on the small inline preview is about 1.35× smaller**
+  relative to the code than in the mockup. The mockup scales that label by
+  em on phones; the renderer has one geometry so that preview = download.
+  The enlarged view matches the mockup.
+- **The scan pill renders one icon** where the mockup keeps two and swaps them
+  by class. **The logo file input sits outside its label** (desktop precedent).
+- **Unmocked states**, built from the nearest pattern:
+  - Pill copy "Corner style may not scan" (Diamond corners without solid
+    modules) and "Frame text hard to read" (frame-text contrast). Their
+    tooltip is the desktop issue message plus "Always test your QR code
+    before printing or sharing." The mockup's script only checks
+    code/background contrast. *Question for JB:* is that copy OK?
+  - The desktop issue note under Colors and Corners.
+  - The save-error line above the CTA and the "Saving…" label.
+- **Designer issue:** `create_mobile.html` links to
+  `create_mobile_plain_text.html`, which 404s on the staging host. The real
+  page is `create_mobile_plaintext.html`.
+
+### Verification — headless Chrome only
+
+- Pixel diff vs the mockup: 390px 5.04%, 430px 4.64%, 600px 3.91%. At
+  320px it is 11.37%, of which the mockup's 76px blank tail is more than half.
+  Every band is accounted for by:
+  - the real code;
+  - the tiles;
+  - Branded being disabled;
+  - the hidden shortcut;
+  - the missing tail;
+  - glyph anti-aliasing on the hex inputs.
+
+  The text-node `--styles` comparison matches box, font, padding and colour
+  everywhere except Branded and the renderer-drawn label.
+- An interaction script runs 62 checks, all passing at 390 and 320 (375×844
+  class viewports). It covers:
+  - the shortcut hiding and showing;
+  - the enlarged view from both openers, with its body lock, focus, Esc,
+    backdrop and close icon, and scroll restored to the pixel;
+  - the tooltip's open/close paths and that it stays inside the viewport;
+  - the frame-text counter, and the footer leaving the viewport while typing;
+  - warnings blocking Continue;
+  - Reset;
+  - the step 2 round trip;
+  - closing the paywall keeping the design;
+  - Back from `/pricing` restoring it;
+  - Continue with no customisation;
+  - the static-type copy.
+- **Not done — needs Tami on real devices:**
+  - iPhone Safari/Chrome and Android Chrome/Samsung Internet;
+  - the on-screen keyboard and the home-indicator safe area;
+  - scanning a code designed on a phone after download;
+  - a signed-in (entitled) Continue, which saves and goes to the dashboard;
+  - editing a saved code on a phone, which now also passes through step 3.
+
 ## Step 3 Customize — create_customize_desktop.html, 2026-11-24 (JB, Monday 5748799333)
 
-Desktop only. The mobile customize design is coming separately, so on a
-phone `?step=customize` is ignored and Next saves as before (those codes
-stay plain).
+Desktop. Phones got their own step 3 on 2026-12-09 — see the section above;
+before that a phone's Next saved from step 2 and those codes stayed plain.
 
 **One renderer** (`src/components/create/qrArt.ts`) draws the live preview,
 every frame thumbnail, the dashboard thumbnails and the PNG/JPG/SVG

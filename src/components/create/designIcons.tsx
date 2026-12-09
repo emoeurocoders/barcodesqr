@@ -103,3 +103,52 @@ export const IcoBenefitTick = (p: P) => (
     <path d="M14.1667 4.25L6.375 12.0417L2.83333 8.5" stroke="#11B1A7" strokeWidth="1.41667" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
+
+/* ---- create_customize_mobile_stacked.html's own icons (2026-12-09) ---------- */
+
+/** Pattern row: the 3×3 dots (filled, no stroke). */
+export const IcoPatternRow = (p: P) => (
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true" {...p}>
+    <circle cx="5" cy="5" r="1.6" />
+    <circle cx="12" cy="5" r="1.6" />
+    <circle cx="19" cy="5" r="1.6" />
+    <circle cx="5" cy="12" r="1.6" />
+    <circle cx="12" cy="12" r="1.6" />
+    <circle cx="19" cy="12" r="1.6" />
+    <circle cx="5" cy="19" r="1.6" />
+    <circle cx="12" cy="19" r="1.6" />
+    <circle cx="19" cy="19" r="1.6" />
+  </svg>
+);
+/** Corners row: a rounded square around a dot. */
+export const IcoCornersRow = icon(
+  2.2,
+  <>
+    <rect x="3" y="3" width="18" height="18" rx="4" />
+    <circle cx="12" cy="12" r="3.2" fill="currentColor" stroke="none" />
+  </>,
+);
+/** Scan-quality pill: the tick (ok) and the warning triangle (warn). */
+export const IcoScanOk = icon(2.6, <path d="M20 6 9 17l-5-5" />);
+export const IcoScanWarn = icon(
+  2.2,
+  <>
+    <path d="M12 9v4" />
+    <path d="M12 17h.01" />
+    <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" />
+  </>,
+);
+/** The tooltip's close (2.2); the enlarged preview's close is IcoRemove (2). */
+export const IcoTipClose = icon(2.2, <><path d="M18 6 6 18" /><path d="m6 6 12 12" /></>);
+export const IcoEnlarge = icon(
+  2,
+  <>
+    <path d="M15 3h6v6" />
+    <path d="M10 14 21 3" />
+    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+  </>,
+);
+/** The preview's benefit list: a heavier green tick than desktop's. */
+export const IcoBenefitCheck = icon(2.8, <path d="M20 6 9 17l-5-5" />);
+/** The sticky CTA's arrow: 2.4, against desktop's 2.2. */
+export const IcoArrowRightBold = icon(2.4, <><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></>);

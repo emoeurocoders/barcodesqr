@@ -1,0 +1,13 @@
+/* Inter2Third — Inter 400 with glyphs + metrics scaled to 2/3 of the em square (derived from Inter, SIL OFL 1.1, renamed).
+   Set a computed font-size of 24px and it RENDERS like 16px Inter; the 16px computed floor is what iOS Safari checks
+   before zooming a focused input, so inputs can scale down with the page without triggering the zoom.
+   Used by the mobile customize page text inputs: font-family: "Inter2Third", "Inter", ...; font-size: max(16px, 2.4em).
+   font-display: block because fallback fonts render at the TRUE 16px (big-text flash otherwise). */
+@font-face {
+	font-family: "Inter2Third";
+	src: url("Inter2Third.woff2") format("woff2"),
+		url("Inter2Third.ttf") format("truetype");
+	font-weight: 400;
+	font-style: normal;
+	font-display: block;
+}

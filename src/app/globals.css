@@ -455,6 +455,22 @@
   --color-cz-test: #eff4ff;
   --color-cz-test-line: #dbe7ff;
   --color-cz-tip: #0e1311;
+  /* create_customize_mobile_stacked.html (Step 3 on phones), the colours the
+     desktop step does not already name. */
+  --color-cm-step-done: #dbeafe;
+  --color-cm-step-rule: #e2e6ec;
+  --color-cm-ok: #ecfdf5;
+  --color-cm-ok-line: #bbf7d0;
+  --color-cm-ok-ico: #16a34a;
+  --color-cm-ok-ink: #15803d;
+  --color-cm-warn: #fffbeb;
+  --color-cm-warn-line: #fde68a;
+  --color-cm-warn-ico: #d97706;
+  --color-cm-warn-ink: #92400e;
+  --color-cm-tip: #202938;
+  --color-cm-tip-ink: #f1f5f9;
+  --color-cm-enlarge: #eef2f7;
+  --color-cm-chip-line: #c7d7fe;
 
   /* Typography */
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system,
@@ -494,6 +510,22 @@
   src: url("/fonts/TwemojiCountryFlags.woff2") format("woff2");
   font-display: swap;
   unicode-range: U+1F1E6-1F1FF, U+1F3F4, U+E0062-E0063, U+E0065, U+E0067, U+E006C, U+E006E, U+E0073-E0074, U+E0077, U+E007F;
+}
+
+/*
+ * html_files/assets/fonts/inter2third.css, self-hosted (derived from Inter,
+ * SIL OFL 1.1). Inter 400 drawn at 2/3 of its em square: set at a computed
+ * 24px it looks like 16px Inter. The mobile customize step's text inputs use
+ * it so their computed size stays at or above 16px — the size iOS Safari
+ * checks before zooming into a focused field — while rendering smaller.
+ * `block`: a fallback face would flash at the true, larger size.
+ */
+@font-face {
+  font-family: "Inter2Third";
+  src: url("/fonts/Inter2Third.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
 }
 
 @layer base {

@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { Dispatch, SetStateAction } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { saveQrCode, updateQrCode } from "@/app/actions/qr";
-import { stashPendingQr } from "@/lib/pendingQr";
+import { readPendingQr, stashPendingQr } from "@/lib/pendingQr";
 import { localTimeZone } from "@/lib/zoned";
 // `Download` is shelved with step 3.
 import { ChevronLeft, ChevronRight, Info } from "lucide-react";
@@ -45,8 +45,9 @@ import { WifiPreview } from "./previews/WifiPreview";
 import { GoogleReviewPreview } from "./previews/GoogleReviewPreview";
 import { QrPreview } from "./QrPreview";
 import { DEFAULT_DRAFT, StepDesign, effectiveDesign, type DesignDraft } from "./StepDesign";
+import { MobileStepDesign } from "./MobileStepDesign";
 import type { QrDesign } from "@/lib/qrDesign";
-import { newSlug } from "@/lib/slug";
+import { isSlug, newSlug } from "@/lib/slug";
 import { allTypes } from "./qrTypes";
 import { encodeQr, isDynamic } from "./encodeQr";
 import { Tracked } from "./mobile/ui";
@@ -90,10 +91,11 @@ export function CreateWizard({
    * which Next syncs into `useSearchParams` without a server round trip.
    */
   const urlType = params.get("type");
-  // Step 3 is `&step=customize` on top of step 2's URL. Desktop only — the
-  // mobile customize design is still coming, so a phone stays on step 2.
+  // Step 3 is `&step=customize` on top of step 2's URL — on desktop
+  // create_customize_desktop.html, on a phone (since 2026-12-09)
+  // create_customize_mobile_stacked.html.
   const validType = !!urlType && allTypes.some((t) => t.value === urlType);
-  const step = !validType ? 1 : params.get("step") === "customize" && !isMobile ? 3 : 2;
+  const step = !validType ? 1 : params.get("step") === "customize" ? 3 : 2;
 
   // The last type chosen; the open form's type when on step 2.
   const [picked, setPicked] = useState("website");
@@ -154,7 +156,43 @@ export function CreateWizard({
    * (JB, 2026-11-24). Until checkout saves the code, scanning it shows "isn't
    * active yet" (q/[slug]/not-found.tsx).
    */
-  const [slug] = useState(() => editing?.slug ?? newSlug());
+  const [slug, setSlug] = useState(() => editing?.slug ?? newSlug());
+
+  /**
+   * Coming BACK to the creator from outside it — Continue with Google leaves
+   * for Google's sign-in, and Back from there reloads this page with every
+   * selection gone. The draft stashed for checkout is exactly what was on
+   * screen, so it is put back: content, design and the short link the
+   * preview showed (JB, 2026-12-09: returning from checkout must not lose
+   * the customization). Only on a back/forward load, and only for the type
+   * on the URL; a fresh visit still starts fresh.
+   */
+  const restored = useRef(false);
+  useEffect(() => {
+    if (editing || !urlType) return;
+    const nav = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+    if (nav?.type !== "back_forward") return;
+    const p = readPendingQr();
+    if (!p || p.type !== urlType) return;
+    restored.current = true;
+    // Browser storage only exists after hydration, so this cannot be initial
+    // state (the server render would disagree); it runs once, on arrival.
+    /* eslint-disable react-hooks/set-state-in-effect */
+    setDraft({ type: p.type, values: p.values, name: p.name });
+    if (p.slug && isSlug(p.slug)) setSlug(p.slug);
+    const d = p.design;
+    if (d) {
+      setDesignDraft({
+        design: { ...d, logo: null },
+        logoOn: !!d.logo,
+        logoUrl: d.logo,
+        logoName: d.logo ? decodeURIComponent(d.logo.split("/").pop() ?? "").replace(/^[\w-]{8,}-/, "") : "",
+      });
+    }
+    /* eslint-enable react-hooks/set-state-in-effect */
+    // Once, on arrival: this is about how the page was loaded.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   /*
      WHEN A DOWNLOAD HAPPENS IN THE CREATOR, call markDownloaded() from
@@ -196,8 +234,11 @@ export function CreateWizard({
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
   /** Saved, or stashed and paywalled. `design` only from step 3. */
+  // A ref as well as the state: two quick taps both run before React
+  // re-renders with `saving`, and each would insert a code.
+  const inFlight = useRef(false);
   const save = async (design?: QrDesign) => {
-    if (saving) return;
+    if (saving || inFlight.current) return;
     // Times typed into Event and Business mean the creator's own clock;
     // the zone is saved with them so the code means the same moment for
     // whoever scans it, and the dashboard can re-encode it server-side.
@@ -207,6 +248,7 @@ export function CreateWizard({
       : values;
     const draft = { type, name: name.trim() || defaultName(type), values: zoned };
     if (isEditing) {
+      inFlight.current = true;
       setSaving(true);
       setSaveError(null);
       const res = await updateQrCode({
@@ -218,6 +260,7 @@ export function CreateWizard({
       if ("id" in res) {
         router.push(`/dashboard?updated=${encodeURIComponent(res.id)}`);
       } else {
+        inFlight.current = false;
         setSaving(false);
         setSaveError(res.error);
       }
@@ -228,12 +271,14 @@ export function CreateWizard({
       paywall.show();
       return;
     }
+    inFlight.current = true;
     setSaving(true);
     setSaveError(null);
     const res = await saveQrCode({ ...draft, design, slug });
     if ("id" in res) {
       router.push(`/dashboard?new=${encodeURIComponent(res.id)}`);
     } else {
+      inFlight.current = false;
       setSaving(false);
       setSaveError(res.error);
     }
@@ -242,15 +287,11 @@ export function CreateWizard({
   /** Whether step 3 was pushed from step 2 here, i.e. Back can pop it. */
   const pushedDesign = useRef(false);
   /**
-   * Step 2's Next. On desktop it opens step 3 (create_customize_desktop.html,
-   * JB 2026-11-24), which saves; on a phone, which has no step 3 yet, it
-   * saves straight away as before.
+   * Step 2's Next opens step 3, which saves: create_customize_desktop.html
+   * (JB, 2026-11-24), and on a phone create_customize_mobile_stacked.html
+   * (JB, 2026-12-09) — before that a phone saved straight from step 2.
    */
   const finishStepTwo = () => {
-    if (isMobile) {
-      void save();
-      return;
-    }
     const q = new URLSearchParams(window.location.search);
     q.set("step", "customize");
     pushedDesign.current = true;
@@ -269,6 +310,11 @@ export function CreateWizard({
   };
   // Step 3 reached by URL with nothing to encode yet: back to the form.
   useEffect(() => {
+    // Being restored above: the content lands on the next render.
+    if (restored.current) {
+      restored.current = false;
+      return;
+    }
     if (step === 3 && !complete) {
       const q = new URLSearchParams(window.location.search);
       q.delete("step");
@@ -403,6 +449,26 @@ export function CreateWizard({
   );
 
   if (step === 3) {
+    if (isMobile) {
+      return (
+        <>
+          <MobileStepDesign
+            type={type}
+            value={qrValue}
+            draft={designDraft}
+            setDraft={setDraftFn}
+            entitled={entitled}
+            activation={!tracked ? "static" : isEditing ? null : "dynamic"}
+            busy={saving}
+            error={saveError}
+            onChoose={() => window.history.pushState(null, "", "/create")}
+            onBack={backFromDesign}
+            onContinue={() => void save(effectiveDesign(designDraft))}
+          />
+          {paywallLayer}
+        </>
+      );
+    }
     return (
       <>
         <StepDesign
