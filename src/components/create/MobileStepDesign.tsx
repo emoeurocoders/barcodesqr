@@ -172,7 +172,7 @@ const TIP_WARN_COLORS =
 /**
  * The pill's words for the design's actual verdict (JB: "must reflect actual
  * validation results"). The file covers the two colour cases; the pattern
- * and frame-text cases come from `designIssue` too and are unmocked.
+ * and frame-text cases come from `designIssue` too, worded by JB (2026-12-10).
  */
 function scanCopy(design: QrDesign, issue: DesignIssue | null) {
   if (!issue) return { warn: false, msg: "Looks good to scan", tip: TIP_OK };
@@ -181,7 +181,7 @@ function scanCopy(design: QrDesign, issue: DesignIssue | null) {
     return { warn: true, msg: inverted ? "Light code on dark, may not scan" : "Low contrast, may not scan", tip: TIP_WARN_COLORS };
   }
   const tip = `${issue.message} Always test your QR code before printing or sharing.`;
-  return { warn: true, msg: issue.field === "pattern" ? "Corner style may not scan" : "Frame text hard to read", tip };
+  return { warn: true, msg: issue.field === "pattern" ? "Corner style may not scan reliably" : "Frame text may be difficult to read", tip };
 }
 
 function ScanPill({ warn, msg, children, block = false }: { warn: boolean; msg: string; children?: ReactNode; block?: boolean }) {
@@ -469,7 +469,7 @@ export function MobileStepDesign({
 
   return (
     <div className="min-h-dvh bg-white" onFocus={onFocusChange} onBlur={onFocusChange}>
-      <CreateHeader logoOnly help />
+      <CreateHeader logoOnly cust />
       <section className="bg-white pt-[min(20px,3.125vw)] leading-[normal]">
         <div className="mx-auto max-w-[528px] px-[min(20px,3.125vw)]">
           <Steps type={type} onChoose={onChoose} onEdit={onBack} />

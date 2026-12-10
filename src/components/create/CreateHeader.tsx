@@ -16,19 +16,19 @@ const steps = ["Choose QR Type", "Add Content", "Customize & Download"];
 export function CreateHeader({
   current = 1,
   logoOnly = false,
-  help = false,
+  cust = false,
   backLabel,
   onBack,
 }: {
   current?: number;
   logoOnly?: boolean;
   /**
-   * create_customize_mobile_stacked.html's `#mainHdr.hdrCust`: the logo and a
-   * Help icon, nothing else. Help opens the Help Center in a new tab so the
-   * customer never leaves the creation flow. (The file has it open the scan
-   * quality tooltip; JB, 2026-12-09: the two icons have separate functions.)
+   * create_customize_mobile_stacked.html's `#mainHdr.hdrCust`: the logo on
+   * that file's gutter, nothing else. The file also has a Help icon; JB
+   * (2026-12-10) removed it so nothing this close to checkout leads away —
+   * the same reason there is no hamburger or footer.
    */
-  help?: boolean;
+  cust?: boolean;
   /** Step 3 (create_customize_desktop.html): "Back / Edit Content". */
   backLabel?: string;
   onBack?: () => void;
@@ -37,7 +37,7 @@ export function CreateHeader({
     <>
       <div aria-hidden="true" className="h-[71px] min-[1300px]:h-[83px]" />
       <header className="fixed top-0 left-0 z-40 w-full border-b border-line bg-white py-px">
-        <div className={`relative flex items-center justify-between ${help ? "max-md:px-[3.125vw]" : ""} [@media(min-width:768px)_and_(max-width:1024px)]:mx-5 [@media(min-width:1025px)_and_(max-width:1299px)]:mx-5 min-[1025px]:px-5`}>
+        <div className={`relative flex items-center justify-between ${cust ? "max-md:px-[3.125vw]" : ""} [@media(min-width:768px)_and_(max-width:1024px)]:mx-5 [@media(min-width:1025px)_and_(max-width:1299px)]:mx-5 min-[1025px]:px-5`}>
           <h1>
             <Link
               href="/"
@@ -137,22 +137,6 @@ export function CreateHeader({
           </Link>
           )}
 
-          {help && (
-            <span className="relative -mr-2 inline-flex">
-              <Link
-                href="/help"
-                target="_blank"
-                aria-label="Help"
-                className="flex h-11 w-11 items-center justify-center rounded-full text-ink"
-              >
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="block h-[26px] w-[26px]">
-                  <circle cx="12" cy="12" r="10"></circle>
-                  <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
-                  <path d="M12 17h.01"></path>
-                </svg>
-              </Link>
-            </span>
-          )}
         </div>
       </header>
     </>

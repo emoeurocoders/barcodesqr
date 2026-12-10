@@ -738,10 +738,13 @@ Two wizard changes apply to **both** layouts:
 
 ### Divergences and open questions
 
-- **The header Help icon opens `/help` in a new tab.** In the mockup it
-  opens the scan-quality tooltip; JB asked for the two to do different
-  things. *Question for JB:* is the Help Center the right target?
-- **Branded Designs is disabled**, as on desktop.
+- **The header has no Help icon** (JB, 2026-12-10). The mockup draws one
+  that opens the scan-quality tooltip. JB removed it for the same reason
+  the hamburger and footer are gone: nothing this close to checkout should
+  lead away from it, not even to a new tab. The scan-quality tooltip lives
+  on its own info icon in the preview card.
+- **Branded Designs is disabled**, as on desktop, until both its versions
+  are built (JB, 2026-12-10).
 - **The Preview QR shortcut hides** while at least 35% of the main preview
   is visible above the sticky footer, and comes back once the customer
   scrolls away (JB). The mockup's inline variant shows it all the time.
@@ -755,15 +758,17 @@ Two wizard changes apply to **both** layouts:
 - **The "Scan me!" label on the small inline preview is about 1.35× smaller**
   relative to the code than in the mockup. The mockup scales that label by
   em on phones; the renderer has one geometry so that preview = download.
-  The enlarged view matches the mockup.
+  The enlarged view matches the mockup. Approved by JB (2026-12-10): the
+  preview matching the download matters more.
 - **The scan pill renders one icon** where the mockup keeps two and swaps them
   by class. **The logo file input sits outside its label** (desktop precedent).
 - **Unmocked states**, built from the nearest pattern:
-  - Pill copy "Corner style may not scan" (Diamond corners without solid
-    modules) and "Frame text hard to read" (frame-text contrast). Their
-    tooltip is the desktop issue message plus "Always test your QR code
-    before printing or sharing." The mockup's script only checks
-    code/background contrast. *Question for JB:* is that copy OK?
+  - Pill copy "Corner style may not scan reliably" (Diamond corners without
+    solid modules) and "Frame text may be difficult to read" (frame-text
+    contrast), JB's wording from 2026-12-10. It is set without his trailing
+    full stop, like the mockup's other pills. Their tooltip is the desktop
+    issue message plus "Always test your QR code before printing or
+    sharing." The mockup's script only checks code/background contrast.
   - The desktop issue note under Colors and Corners.
   - The save-error line above the CTA and the "Saving…" label.
 - **Designer issue:** `create_mobile.html` links to
@@ -798,7 +803,15 @@ Two wizard changes apply to **both** layouts:
   - Back from `/pricing` restoring it;
   - Continue with no customisation;
   - the static-type copy.
-- **Not done — needs Tami on real devices:**
+- 2026-12-10, after JB's answers: the suite passes again at 320 and 390. A
+  second script checks that the two new warnings fit on one line at 320px,
+  in the card and the enlarged view. A third drives the controls the
+  StepDesign refactor touched on **desktop and mobile**: theme, typed and
+  partial hex, blur restore, logo upload with the upload endpoint stubbed,
+  warnings blocking Continue, Reset, and the paywall. All pass. The desktop
+  step 3 skeleton at 1440 is still identical to the capture taken before
+  any mobile work, apart from the random QR paths.
+- **Not done — Tami is booked for full phone QA (JB, 2026-12-10):**
   - iPhone Safari/Chrome and Android Chrome/Samsung Internet;
   - the on-screen keyboard and the home-indicator safe area;
   - scanning a code designed on a phone after download;
